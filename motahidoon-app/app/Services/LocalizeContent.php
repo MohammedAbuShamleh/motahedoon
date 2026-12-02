@@ -50,6 +50,8 @@ final class LocalizeContent
             if (! empty($t['partners'][$p['id']])) {
                 $s['partners'][$i]['name'] = $t['partners'][$p['id']];
             }
+            // الدور في الائتلاف: ترجمته أو لا شيء — العربية لا تُخلط بالصفحة الأجنبية
+            $s['partners'][$i]['role'] = $t['partnerRoles'][$p['id']] ?? null;
         }
 
         foreach ($s['pillars'] as $i => $p) {

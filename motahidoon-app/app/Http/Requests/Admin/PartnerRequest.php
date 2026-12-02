@@ -17,7 +17,7 @@ final class PartnerRequest extends AdminRequest
             'position' => ['nullable', 'integer', 'min:1', 'max:65000'],
             'is_published' => ['required', 'boolean'],
             ...$this->imageRules('logo', 4096),
-            ...$this->translationRules(['name'], 255),
+            ...$this->translationRules(['name', 'role'], 512),
         ];
     }
 }

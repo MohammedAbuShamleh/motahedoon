@@ -93,7 +93,7 @@ function DefinitionForm({ pillar: p }: { pillar: Pillar }) {
           value={data.definition}
           onChange={(v) => setData("definition", v)}
           error={e.definition}
-          hint="اتركه فارغاً إن لم يُعتمد بعد؛ سيظهر في الموقع «بانتظار اعتماد التجمع». لا تكتب نصّاً من عندك."
+          hint="اتركه فارغاً إن لم يُعتمد بعد؛ سيظهر في الموقع «بانتظار اعتماد الائتلاف». لا تكتب نصّاً من عندك."
         />
       </Card>
       <Card title="ترجمة التعريف">

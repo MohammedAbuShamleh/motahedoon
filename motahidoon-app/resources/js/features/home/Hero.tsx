@@ -84,12 +84,12 @@ export function Hero({
   const U = useU();
   const ref = useRef<HTMLElement>(null);
 
-  /* الشريحة الأولى صورة التجمّع ونصّها الثابت، ثم شريحة لكل مجال **له
+  /* الشريحة الأولى صورة الائتلاف ونصّها الثابت، ثم شريحة لكل مجال **له
      غلاف**. العدد مشتقّ لا مفترَض: مجال بلا غلاف لا شريحة له. */
   const slides: Slide[] = [
     {
       src: "assets/img/photos/field-05.jpg",
-      alt: U("من التوثيق الميداني للتجمع"),
+      alt: U("من التوثيق الميداني للائتلاف"),
       label: U("الافتتاحية"),
       pane: (
         <ul className="hero__facts">
@@ -102,7 +102,7 @@ export function Hero({
       .filter((p) => p.cover?.src)
       .map((p) => ({
         src: p.cover!.src,
-        alt: p.cover!.caption || U("من التوثيق الميداني للتجمع"),
+        alt: p.cover!.caption || U("من التوثيق الميداني للائتلاف"),
         label: p.short,
         pane: (
           <>

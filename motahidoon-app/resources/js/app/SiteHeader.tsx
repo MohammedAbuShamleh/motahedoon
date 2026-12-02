@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { useSite, useU } from "@/lib/site";
 import type { Locale } from "@/types";
 
@@ -8,6 +8,55 @@ const LANG_NAME: Record<Locale, string> = {
   en: "English",
   tr: "Türkçe",
 };
+
+/* ---------- الموضع عبر تبديل اللغة ----------
+   التبديل تحميل كامل فتبدأ الصفحة من أعلاها. يُحفظ الموضع قبله ويُستعاد
+   بعده — لا بالبكسل (طول النصّ يختلف بين اللغات فيتزحزح كلّ شيء) بل بالقسم
+   الذي في أعلى الشاشة ونسبة ما قُطع منه. */
+const RESTORE_KEY = "lang-switch:pos";
+const HEADER_GAP = 96;   // الشريط العائم يغطّي أعلى الشاشة
+
+interface SavedPos { path: string; id: string | null; ratio: number }
+
+function savePosition(): void {
+  const sections = [...document.querySelectorAll<HTMLElement>("#main [id]")]
+    .filter((el) => el.offsetHeight > 0);
+  // آخر قسم بدأ فوق خطّ القراءة: هو ما يقرؤه الزائر الآن
+  const cur = sections.filter((el) => el.getBoundingClientRect().top <= HEADER_GAP).pop() ?? null;
+  const box = cur?.getBoundingClientRect();
+  const ratio = cur && box
+    ? (HEADER_GAP - box.top) / Math.max(box.height, 1)
+    : scrollY / Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+  const pos: SavedPos = { path: location.pathname, id: cur?.id ?? null, ratio };
+  try { sessionStorage.setItem(RESTORE_KEY, JSON.stringify(pos)); } catch { /* تخزين محجوب: لا استعادة */ }
+}
+
+function restorePosition(): void {
+  let pos: SavedPos | null = null;
+  try {
+    pos = JSON.parse(sessionStorage.getItem(RESTORE_KEY) ?? "null") as SavedPos | null;
+    sessionStorage.removeItem(RESTORE_KEY);
+  } catch { return; }
+  if (!pos || pos.path !== location.pathname) return;
+
+  const jump = () => {
+    const el = pos!.id ? document.getElementById(pos!.id) : null;
+    const top = el
+      ? el.getBoundingClientRect().top + scrollY + pos!.ratio * el.offsetHeight - HEADER_GAP
+      : pos!.ratio * (document.documentElement.scrollHeight - innerHeight);
+    scrollTo({ top: Math.max(0, top), behavior: "instant" });
+  };
+  // مرّة فور الرسم، ومرّة بعد اكتمال الصور والخطوط إن غيّرت الارتفاعات
+  requestAnimationFrame(jump);
+  if (document.readyState !== "complete") addEventListener("load", jump, { once: true });
+}
+
+/** الصفحة نفسها بلغة أخرى: المسار والمعاملات والقسم كما هي، و lang وحده يتغيّر. */
+function langHref(current: string, code: Locale): string {
+  const u = new URL(current, window.location.origin);
+  u.searchParams.set("lang", code);
+  return u.pathname + u.search + u.hash;
+}
 
 /**
  * زرّ اللغة — منفصل عن القائمة الرئيسية.
@@ -26,6 +75,13 @@ function LangSwitch({
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const others = locales.filter((code) => code !== locale);
+  /* عنوان الصفحة الحالية من Inertia: يتجدّد مع كلّ تنقّل. كان الرابط يُبنى
+     من window.location عند أول رسم، والترويسة لا تُعاد بين الصفحات، فيبقى
+     يشير إلى أول صفحة فُتحت (الرئيسية غالباً) فيُعيد إليها عند الترجمة. */
+  const { url } = usePage();
+
+  // الترويسة تُركَّب مرّة في كلّ تحميل كامل: موضع ما قبل تبديل اللغة يُستعاد هنا
+  useEffect(() => { restorePosition(); }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -83,7 +139,16 @@ function LangSwitch({
                 className="lang__a"
                 hrefLang={code}
                 lang={code}
-                href={`${window.location.pathname}?lang=${code}`}
+                href={langHref(url, code)}
+                onClick={(e) => {
+                  // عند النقر من العنوان الحيّ نفسه: يبقى القسم (#…) وبقية المعاملات
+                  e.preventDefault();
+                  savePosition();
+                  // بلا القسم (#…): الموضع يُستعاد بدقّة، والمرساة كانت تقفز إلى أول القسم
+                  const target = new URL(langHref(window.location.href, code), window.location.origin);
+                  target.hash = "";
+                  window.location.assign(target.pathname + target.search);
+                }}
               >
                 {LANG_NAME[code]}
               </a>

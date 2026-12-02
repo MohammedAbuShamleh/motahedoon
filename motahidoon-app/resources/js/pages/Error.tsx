@@ -88,7 +88,7 @@ function SitePage({ status = 404, pillars = [] }: { status?: Status; pillars?: {
   );
 }
 
-/* الصفحة المستقلّة: الشعار واسم التجمّع ثم الرمز والعنوان والإجراءات —
+/* الصفحة المستقلّة: الشعار واسم الائتلاف ثم الرمز والعنوان والإجراءات —
    بأصناف .err نفسها، بلا Layout (لا خطّافات تقرأ الخصائص الغائبة). */
 function BarePage({ status }: { status: Status }) {
   const copy = COPY[status] ?? COPY[500];
@@ -97,7 +97,7 @@ function BarePage({ status }: { status: Status }) {
     <div dir="rtl" lang="ar" className="err-bare">
       <header className="err-bare__head">
         <img src="/assets/img/logos/mutahidoon-mark.png" alt="" width={36} height={36} />
-        <b>تجمع متحدون من أجل غزة</b>
+        <b>ائتلاف متحدون من أجل غزة</b>
       </header>
       <main id="main">
         <section className="band err" aria-labelledby="err-t">

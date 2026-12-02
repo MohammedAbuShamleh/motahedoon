@@ -15,7 +15,7 @@ final class PartnerResource extends JsonResource
             ...$this->resource->only(['id', 'slug', 'name', 'site_url', 'role', 'about', 'position', 'is_published']),
             'logo' => MediaResource::brief($this->logo),
             'translations' => $this->resource->relationLoaded('translations')
-                ? Translations::of($this->resource, ['name']) : null,
+                ? Translations::of($this->resource, ['name', 'role']) : null,
         ];
     }
 }

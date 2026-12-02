@@ -47,7 +47,7 @@ export function FieldGallery({ photos }: { photos: string[] }) {
   if (!photos.length) return null;
 
   const n = photos.length;
-  const alt = U("من التوثيق الميداني للتجمع");
+  const alt = U("من التوثيق الميداني للائتلاف");
   /* العارض بملء الشاشة فوقه: لا يتقدّم خلفه */
   const playing = s.playing && open === null;
   /* الشريط نسختان متتاليتان فيدور بلا فاصل؛ الثانية للعين وحدها */

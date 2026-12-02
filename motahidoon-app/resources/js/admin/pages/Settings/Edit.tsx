@@ -15,7 +15,7 @@ type Settings = {
   translations: Translations;
 };
 
-const PENDING = "اتركه فارغاً إن لم يُعتمد بعد؛ سيظهر في الموقع «بانتظار اعتماد التجمع». لا تضع نصّاً مؤقّتاً.";
+const PENDING = "اتركه فارغاً إن لم يُعتمد بعد؛ سيظهر في الموقع «بانتظار اعتماد الائتلاف». لا تضع نصّاً مؤقّتاً.";
 
 export default function Edit({ settings: s }: { settings: Settings }) {
   const form = useForm({
@@ -38,8 +38,8 @@ export default function Edit({ settings: s }: { settings: Settings }) {
 
   return (
     <AdminLayout>
-      <Head title="بيانات التجمّع" />
-      <PageHeader title="بيانات التجمّع" subtitle="المعلومات الأساسية التي لا تتغيّر بتغيّر الفترات. النصّ العربي هو الأصل، والترجمات تتبعه." />
+      <Head title="بيانات الائتلاف" />
+      <PageHeader title="بيانات الائتلاف" subtitle="المعلومات الأساسية التي لا تتغيّر بتغيّر الفترات. النصّ العربي هو الأصل، والترجمات تتبعه." />
       <ErrorSummary errors={e} />
       <form onSubmit={submit} className="space-y-6">
         <Card title="الاسم والشعار">

@@ -11,7 +11,7 @@
     "الإنجازات": "Sonuçlar",
     "الدعم والتواصل": "Destek ve İletişim",
     "التواصل": "İletişim",
-    "بانتظار اعتماد التجمع": "Koalisyonun onayı bekleniyor",
+    "بانتظار اعتماد الائتلاف": "Koalisyonun onayı bekleniyor",
     "حصيلة فترة": "Rapor dönemi",
     "تقرير دوري": "Dönemsel rapor",
     "من التقرير": "Rapordan",
@@ -72,7 +72,7 @@
     "التفاصيل الكاملة متاحة بالعربية": "Tüm ayrıntılar Arapça olarak mevcuttur →",
     "توثيق": "Belgeleme",
     "صور معتمدة": "onaylı fotoğraf",
-    "من التوثيق الميداني للتجمع": "Koalisyonun saha belgelemesinden",
+    "من التوثيق الميداني للائتلاف": "Koalisyonun saha belgelemesinden",
     "المدى": "Dönem",
     "المصدر": "Kaynak",
     "الإعداد": "Hazırlayan",
@@ -234,30 +234,35 @@
       "title": "Yardım ve Acil Müdahale",
       "short": "Yardım ve Acil Müdahale",
       "coverCaption": "Yerinden edilmiş bir aileye gıda kolisi dağıtımı",
-      "orgs": "Sâid İnsani Kalkınma Derneği ve ortak kuruluşlar"
+      "orgs": "Sâid İnsani Kalkınma Derneği ve ortak kuruluşlar",
+      "definition": "Bu sektör, insanların gündelik hayatına dokunan acil ihtiyaçlara karşılık verir: beslenme programları yürütür, temiz içme suyu ve hayır ekmeği sağlar, doğrudan nakdî yardım ve acil barınma sunar, çocukların ihtiyaçlarını karşılar; gıda kolileri ile taze sebze sepetleri dağıtır."
     },
     "education": {
       "title": "Okul Eğitimi, Değer İnşası ve Kalkınma",
       "short": "Okul Eğitimi ve Değerler",
       "coverCaption": "Sahada eğitim dersi",
-      "orgs": "Sâid Derneği Eğitim Ofisi, ortak kuruluşlarla bütünleşik olarak"
+      "orgs": "Sâid Derneği Eğitim Ofisi, ortak kuruluşlarla bütünleşik olarak",
+      "definition": "Bu sektör, bütün bir nesli tehdit eden eğitimsizlik ve okul terkinin etkileriyle mücadele eder. Bütüncül eğitim girişimleri başlatır; alternatif ve sürdürülebilir eğitim merkezleri ile öğrenme ortamları kurar. Böylece çocukların eğitim hakkını korur ve onlara kalıcı değerler kazandırır."
     },
     "women": {
       "title": "Kadın Çalışmaları, Sosyal Bakım, Yetimler ve Psikolojik Destek",
       "short": "Kadın, Yetim ve Psikososyal Destek",
       "coverCaption": "Yetim kefaleti belgelemesi",
-      "orgs": "Vâhatü'l-Usra Derneği | Merkez Kadın Birimi"
+      "orgs": "Vâhatü'l-Usra Derneği | Merkez Kadın Birimi",
+      "definition": "Bu sektör kadınlara ve genç kızlara adanmıştır; bilinç inşasını, değerlerin güçlendirilmesini ve mesleki yetkinleştirmeyi bir araya getiren programlar sunar ve onların öğrenmeyle bağının kopmamasını gözetir. Hizmeti yetimleri ve ailelerini kapsar; annelere ve çocuklara psikolojik destek de sağlar."
     },
     "media": {
       "title": "Birleşik Medya Ofisi ve Dijital Dönüşüm",
       "short": "Medya ve Dijital Dönüşüm",
       "coverCaption": "Saha çekimlerinden",
-      "orgs": "Merkez Medya Ofisi"
+      "orgs": "Merkez Medya Ofisi",
+      "definition": "Bu ofis, çalışmaları belgeleme ve görünür kılma görevini üstlenir. Dijital platformlar, arşivleme, yönetim sistemleri ve medya üretimi işin sürekliliğini güvence altına alır, takibini kolaylaştırır ve sonuçlarını kamuoyuna ve ortaklara ulaştırır."
     },
     "health": {
       "title": "El-Hamd Tıp Merkezi — Uzman Sağlık Hizmetleri ve Toplumsal Destek",
       "short": "Sağlık Hizmetleri",
-      "orgs": "El-Hamd Tıp Merkezi"
+      "orgs": "El-Hamd Tıp Merkezi",
+      "definition": "Bu sektör, başta yaralılar ve savaştan zarar görenler olmak üzere hastalara kapsamlı sağlık hizmeti sunar; bunu El-Hamd Tıp Merkezi'nin uzmanlaşmış sağlık hizmetleri ve toplumsal desteğiyle gerçekleştirir."
     }
   },
   "reports": {
@@ -1577,5 +1582,13 @@
         }
       }
     }
+  },
+  "partnerRoles": {
+    "sufaraa": "Davet ve şer'î ilimler",
+    "basaer": "Şer'î eğitim",
+    "itqan": "Kur'an ve ilimleri",
+    "wahat": "Sosyal bakım ve kadının güçlendirilmesi",
+    "saed": "Yardım ve insani kalkınma",
+    "hamad": "Sağlık hizmetleri"
   }
 }

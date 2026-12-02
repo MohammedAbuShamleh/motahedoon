@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('founding_year', 16)->nullable();
             $table->string('media_office');
 
-            // حقول بانتظار اعتماد التجمع: تبقى null ويرسمها الموقع
+            // حقول بانتظار اعتماد الائتلاف: تبقى null ويرسمها الموقع
             // خانات محجوزة موسومة، ولا يُخترع لها بديل.
             $table->text('governance')->nullable();
             $table->string('contact_email')->nullable();

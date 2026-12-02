@@ -42,7 +42,7 @@ final class WhatsAppLink
         ];
     }
 
-    /** رابط wa.me بلغة الصفحة واسم التجمّع مكان «:org»، أو null إن أُطفئ الزرّ */
+    /** رابط wa.me بلغة الصفحة واسم الائتلاف مكان «:org»، أو null إن أُطفئ الزرّ */
     public static function url(string $locale, string $orgName, ?SiteSetting $s = null): ?string
     {
         $cfg = self::settings($s);

@@ -50,7 +50,7 @@ final class HandleInertiaRequests extends Middleware
     }
 
     /**
-     * رابط wa.me بالرقم والنصّ الجاهز بلغة الصفحة، واسم التجمّع بلغتها مكان
+     * رابط wa.me بالرقم والنصّ الجاهز بلغة الصفحة، واسم الائتلاف بلغتها مكان
      * «:org». لغة بلا نصّ تسقط إلى العربية. بلا رقم لا زرّ (null).
      */
     private function whatsapp(): ?string

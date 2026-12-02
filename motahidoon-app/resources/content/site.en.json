@@ -11,7 +11,7 @@
     "الإنجازات": "Impact",
     "الدعم والتواصل": "Support & Contact",
     "التواصل": "Contact",
-    "بانتظار اعتماد التجمع": "Awaiting approval by the coalition",
+    "بانتظار اعتماد الائتلاف": "Awaiting approval by the coalition",
     "حصيلة فترة": "Reporting period",
     "تقرير دوري": "Periodic report",
     "من التقرير": "From the report",
@@ -72,7 +72,7 @@
     "التفاصيل الكاملة متاحة بالعربية": "Full details are available in Arabic →",
     "توثيق": "Documentation",
     "صور معتمدة": "approved photographs",
-    "من التوثيق الميداني للتجمع": "From the coalition's field documentation",
+    "من التوثيق الميداني للائتلاف": "From the coalition's field documentation",
     "المدى": "Period",
     "المصدر": "Source",
     "الإعداد": "Prepared by",
@@ -234,30 +234,35 @@
       "title": "Relief and Emergency Response",
       "short": "Relief & Emergency Response",
       "coverCaption": "Food parcel distribution to a displaced family",
-      "orgs": "Saed Society for Human Development and partner organisations"
+      "orgs": "Saed Society for Human Development and partner organisations",
+      "definition": "This sector meets the urgent needs that touch people's lives every day. It runs feeding programmes, supplies fresh drinking water and charitable bread, provides direct cash assistance and emergency shelter, meets children's needs, and distributes food parcels and baskets of fresh vegetables."
     },
     "education": {
       "title": "School Education, Values Formation and Development",
       "short": "School Education & Values",
       "coverCaption": "Field education session",
-      "orgs": "The Education Office at Saed Society, in integration with partner organisations"
+      "orgs": "The Education Office at Saed Society, in integration with partner organisations",
+      "definition": "This sector confronts the loss of learning and the school dropout that threaten a whole generation. It launches integrated educational initiatives and builds alternative, sustainable centres and learning environments — safeguarding children's right to an education and instilling lasting values."
     },
     "women": {
       "title": "Women's Work, Social Care, Orphans and Psychological Support",
       "short": "Women, Orphans & Psychosocial Support",
       "coverCaption": "Orphan sponsorship documentation",
-      "orgs": "Wahat Al-Usra Society | Central Women's Department"
+      "orgs": "Wahat Al-Usra Society | Central Women's Department",
+      "definition": "This sector is devoted to women and girls, offering programmes that bring together awareness-building, the strengthening of values and practical training, while keeping their bond with learning unbroken. Its care reaches orphans and their families, and extends psychological support to mothers and children."
     },
     "media": {
       "title": "The Unified Media Office and Digital Transformation",
       "short": "Media & Digital Transformation",
       "coverCaption": "From the field coverage",
-      "orgs": "Central Media Office"
+      "orgs": "Central Media Office",
+      "definition": "This office carries the mission of documenting and showcasing the work. Its digital platforms, archiving, management systems and media production secure continuity, make the work easier to follow, and bring its results to the public and to partners."
     },
     "health": {
       "title": "Al-Hamd Medical Centre — Specialist Health Services and Community Support",
       "short": "Health Care",
-      "orgs": "Al-Hamd Medical Centre"
+      "orgs": "Al-Hamd Medical Centre",
+      "definition": "This sector provides comprehensive healthcare to patients — above all the wounded and those harmed by the war — through the specialised health services and community support of Al-Hamd Medical Centre."
     }
   },
   "reports": {
@@ -1577,5 +1582,13 @@
         }
       }
     }
+  },
+  "partnerRoles": {
+    "sufaraa": "Islamic outreach and religious scholarship",
+    "basaer": "Islamic legal education",
+    "itqan": "The Qur'an and its sciences",
+    "wahat": "Social care and women's empowerment",
+    "saed": "Relief and human development",
+    "hamad": "Healthcare"
   }
 }

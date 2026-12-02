@@ -11,14 +11,14 @@ type Partner = {
   position: number; is_published: boolean; logo: MediaBrief; translations: Translations;
 };
 
-const PENDING = "اتركه فارغاً إن لم يُعتمد بعد؛ سيظهر في الموقع «بانتظار اعتماد التجمع».";
+const PENDING = "اتركه فارغاً إن لم يُعتمد بعد؛ سيظهر في الموقع «بانتظار اعتماد الائتلاف».";
 
 export default function Form({ partner: p }: { partner: Partner | null }) {
   const form = useForm({
     slug: p?.slug ?? "", name: p?.name ?? "", site_url: str(p?.site_url), role: str(p?.role), about: str(p?.about),
     position: p ? String(p.position) : "", is_published: p?.is_published ?? true,
     logo: null as File | null, remove_logo: false,
-    translations: p?.translations ?? emptyTranslations(["name"]),
+    translations: p?.translations ?? emptyTranslations(["name", "role"]),
   });
   const { data, setData } = form;
   const e = form.errors as Record<string, string | undefined>;
@@ -40,14 +40,14 @@ export default function Form({ partner: p }: { partner: Partner | null }) {
             <TextField label="المعرّف في الرابط" dir="ltr" value={data.slug} onChange={(v) => setData("slug", v)} error={e.slug} hint="حروف إنجليزية صغيرة وشرطات، مثل ibn-baz" />
             <TextField label="الموقع الإلكتروني" dir="ltr" value={data.site_url} onChange={(v) => setData("site_url", v)} error={e.site_url} hint={PENDING} />
             <TextField label="الترتيب" type="number" dir="ltr" value={data.position} onChange={(v) => setData("position", v)} hint="اتركه فارغاً لتكون في آخر القائمة" />
-            <TextField className="md:col-span-2" label="الدور في التجمّع" value={data.role} onChange={(v) => setData("role", v)} hint={PENDING} />
+            <TextField className="md:col-span-2" label="الدور في الائتلاف" value={data.role} onChange={(v) => setData("role", v)} hint={PENDING} />
             <TextArea className="md:col-span-2" label="نبذة" value={data.about} onChange={(v) => setData("about", v)} hint={PENDING} />
             <FileField label="الشعار" current={p?.logo ?? null} file={data.logo} remove={data.remove_logo} onFile={(f) => setData("logo", f)} onRemove={(v) => setData("remove_logo", v)} error={e.logo} hint="يُحفظ الشعار بألوانه كما هو." />
             <div className="flex items-center"><Toggle label="ظاهرة في الموقع" checked={data.is_published} onChange={(v) => setData("is_published", v)} /></div>
           </div>
         </Card>
         <Card title="الترجمة الإنجليزية والتركية">
-          <TranslationFields fields={[{ key: "name", label: "الاسم" }]} value={data.translations} onChange={(t) => setData("translations", t)} errors={e} />
+          <TranslationFields fields={[{ key: "name", label: "الاسم" }, { key: "role", label: "الدور في الائتلاف" }]} value={data.translations} onChange={(t) => setData("translations", t)} errors={e} />
         </Card>
         <SubmitBar processing={form.processing} />
       </form>

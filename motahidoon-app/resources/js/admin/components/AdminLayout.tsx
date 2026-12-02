@@ -21,7 +21,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
   {
     title: "المحتوى الثابت",
     items: [
-      { href: "/admin/settings", label: "بيانات التجمّع", icon: "settings", roles: ["admin", "editor"] },
+      { href: "/admin/settings", label: "بيانات الائتلاف", icon: "settings", roles: ["admin", "editor"] },
       { href: "/admin/content-lines", label: "نصوص التعريف", icon: "lines", roles: ["admin", "editor"] },
       { href: "/admin/partners", label: "المؤسسات الشريكة", icon: "partners", roles: ["admin", "editor"] },
       { href: "/admin/pillars", label: "مجالات العمل", icon: "pillars", roles: ["admin", "editor"] },

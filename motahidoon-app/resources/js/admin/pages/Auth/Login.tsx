@@ -36,7 +36,7 @@ export default function Login() {
               <img src="/assets/img/logos/mutahidoon-mark.png" alt="" className="h-9 w-auto" />
             </span>
             <span className="leading-tight">
-              <span className="block text-base font-bold">تجمع متحدون من أجل غزة</span>
+              <span className="block text-base font-bold">ائتلاف متحدون من أجل غزة</span>
               <span className="mt-1 block text-xs text-paper/70">لوحة التحكم</span>
             </span>
           </div>
@@ -50,10 +50,10 @@ export default function Login() {
               <span aria-hidden="true" className="absolute -bottom-4 -end-4 h-3/5 w-3/5 rounded-2xl bg-green" />
               <span aria-hidden="true" className="absolute -start-4 -top-4 size-14 rounded-xl border-2 border-olive" />
               <div className="relative rounded-2xl bg-paper px-9 py-8">
-                <img src="/assets/img/logos/mutahidoon-full.png" alt="شعار تجمع متحدون من أجل غزة" className="h-40 w-auto lg:h-44" />
+                <img src="/assets/img/logos/mutahidoon-full.png" alt="شعار ائتلاف متحدون من أجل غزة" className="h-40 w-auto lg:h-44" />
               </div>
             </div>
-            <p className="border-t border-paper/15 pt-5 text-sm text-paper/70">© {year} تجمع متحدون من أجل غزة</p>
+            <p className="border-t border-paper/15 pt-5 text-sm text-paper/70">© {year} ائتلاف متحدون من أجل غزة</p>
           </div>
         </aside>
 

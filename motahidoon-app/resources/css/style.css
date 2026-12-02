@@ -864,11 +864,15 @@ html.is-ltr .hero__layer.is-on { clip-path: inset(0 0 0 0); }
    الشعاعي على الصورة وحده لا يكفي: فوق مساحة بيضاء (سترة، سماء) كان
    سطر التعريف يهبط إلى 2.3:1. معها يبقى النصّ الفاتح فوق 4.5:1 حيث تقع
    الحروف، والصورة مكشوفة خارجها. */
+/* (2026-12-02، بطلب صاحب المشروع) كانت مستطيلاً حبرياً مموّهاً (.66،
+   blur 34px) تبين حوافّه بقعةً داكنة فوق الصورة. صارت إهليلجاً واسعاً
+   يتلاشى تدريجاً إلى الصفر — لا حافّة تُرى — والقراءة يحملها معه ستارة
+   الشريحة المقيسة (useHeroScrim) وظلال الحروف. */
 .hero__card::before {
   content: ""; position: absolute; z-index: -1;
-  inset: -1.75rem -2.75rem;
-  background: rgba(26,26,26,.66);
-  filter: blur(34px);
+  inset: -45% -35%;
+  background: radial-gradient(closest-side,
+    rgba(26,26,26,.42) 0%, rgba(26,26,26,.3) 40%, rgba(26,26,26,.12) 72%, rgba(26,26,26,0) 100%);
   pointer-events: none;
 }
 /* إيقاع رأسي واحد: كل درجة بسطرها الكامل (لا هوامش سالبة)، فلا تصعد
@@ -913,21 +917,18 @@ html.is-ltr .hero__layer.is-on { clip-path: inset(0 0 0 0); }
      «ى» و«ح» في السطر السابق (مقيسة بلقطة مكبّرة) */
   margin-top: .1em;
   color: var(--red);
-  text-shadow: 0 2px 8px rgba(26,26,26,.25);
+  /* ظلّ على الحروف نفسها بدل الرقعة الداكنة خلفها: يحمل الأحمر فوق
+     الأرضيات الفاتحة ولا يرسم شكلاً يُرى */
+  text-shadow: 0 2px 6px rgba(26,26,26,.35), 0 6px 30px rgba(26,26,26,.45);
   position: relative;
 }
 /* هالة حبرية موضعية خلف الكلمة وحدها: الأحمر لا يبلغ 3:1 إلا على أرضية
    شبه حبرية، وكان يهبط إلى 1.3–2.8 فوق مساحات الصور الفاتحة. الهالة تحت
    النصّ وفوق هالة الكرت (ترتيب الشجرة في سياق تكديس الكرت). */
-.hero__word::after {
-  content: ""; position: absolute; z-index: -1;
-  inset: -2% -5% -6%;
-  /* مخفّفة بطلب صاحب المشروع (2026-11-19): كانت حبراً مصمتاً. «ثبات» بها
-     دون 3:1 في أغلب الشرائح، وأبقاها استثناءً بقراره — HANDOFF ٧-ب */
-  background: rgba(26,26,26,.5);
-  filter: blur(28px);
-  pointer-events: none;
-}
+/* أُلغيت (2026-12-02، بطلب صاحب المشروع): كانت رقعة حبرية مموّهة ثانية
+   خلف «ثبات» تُرى مستطيلاً داكناً. «ثبات» دون 3:1 في بعض الشرائح أصلاً،
+   وهو استثناء بقرار صاحب المشروع — HANDOFF ٧-ب. */
+.hero__word::after { content: none; }
 /* اللاتينية: الكلمة نفسها بلا كشيدة، ومقاسها يتقلّص بطولها (--len) فلا
    تفيض عن عرض الكرت — «steadfastness» ثلاثة عشر حرفاً و«sebata» ستّة */
 .hero__word--plain {
@@ -1073,8 +1074,6 @@ html.is-ltr .hero__layer.is-on { clip-path: inset(0 0 0 0); }
   }
   .hero__kicker { margin-bottom: .15rem; }
   .hero__sub { margin-top: .9rem; }   /* نقطة «ب» تنزل تحت سطرها */
-  /* الكلمة أصغر فالهالة الموضعية أعرض وأحدّ: تحفظ الأحمر فوق 3:1 */
-  .hero__word::after { inset: -8% -8% -12%; filter: blur(20px); }
   .hero__dot { width: 28px; }
 }
 
@@ -2178,13 +2177,20 @@ html.js-reveal .reveal:not(.is-in) .areas__a { opacity: 0; transform: translateY
   inline-size: auto; block-size: auto;
   max-inline-size: 82%; max-block-size: var(--logo-h);
   object-fit: contain;
+  /* الشعار ذو الأرضية البيضاء (كمركز الحمد) يذوب في صبغة الخانة بدل أن
+     يظهر مربّعاً أبيض داخلها — فتتشابه الشعارات حجماً وحضوراً */
+  mix-blend-mode: multiply;
 }
 .pgrid__logo .partner__nologo { font-size: .72rem; }
 
+/* الاسم في حيّز سطرين ثابت، يتوسّطه رأسياً: الاسم القصير والطويل سواء،
+   فتصطفّ الشرطة والصفة تحتها على خطّ واحد في البطاقات كلّها
+   (بطلب صاحب المشروع 2026-12-02) */
 .pgrid__n {
   margin: 0;
   padding: clamp(1rem, 1.8vw, 1.35rem) clamp(.8rem, 1.5vw, 1.2rem) 0;
   inline-size: 100%;
+  display: grid; grid-template-rows: minmax(3em, auto) auto; align-items: center; justify-items: center;
   font-size: clamp(.98rem, 1.15vw, 1.12rem); font-weight: 800; line-height: 1.5;
   text-wrap: balance;
   color: var(--ink);
@@ -2201,6 +2207,8 @@ html.js-reveal .reveal:not(.is-in) .areas__a { opacity: 0; transform: translateY
 .pgrid__meta {
   margin: .5rem 0 0;
   padding-inline: clamp(.8rem, 1.5vw, 1.2rem);
+  /* سطران محجوزان كذلك: البطاقات بارتفاع واحد والصفة تبدأ من الخطّ نفسه */
+  min-block-size: 3.2em;
   font-size: .88rem; line-height: 1.6;
   color: var(--ink-72);
   text-wrap: balance;
@@ -2222,13 +2230,25 @@ html.js-reveal .reveal:not(.is-in) .areas__a { opacity: 0; transform: translateY
   }
   .pgrid__cell:hover .pgrid__logo img,
   .pgrid__cell:focus-within .pgrid__logo img { filter: none; opacity: 1; transform: scale(1.12); }
+
+  /* الصفة تظهر عند المرور وحده (بطلب صاحب المشروع 2026-12-02). حيّزها
+     محجوز فلا يتغيّر ارتفاع البطاقة، وتبقى في الصفحة لقارئ الشاشة
+     (شفافية لا إخفاء). على اللمس لا مرور، فتبقى ظاهرة دائماً. */
+  .pgrid__meta {
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .35s ease, transform .45s var(--ease-glass);
+  }
+  .pgrid__cell:hover .pgrid__meta,
+  .pgrid__cell:focus-within .pgrid__meta { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pgrid__cell:hover, .pgrid__cell:focus-within { transform: none; }
   .pgrid__cell:hover .pgrid__logo img, .pgrid__cell:focus-within .pgrid__logo img { transform: none; }
+  .pgrid__meta { transform: none !important; }
 }
 @media print {
   .pgrid__logo img { filter: none !important; opacity: 1 !important; }
+  .pgrid__meta { opacity: 1 !important; transform: none !important; }
 }
 
 /* الجوال: عمودان ثابتان */

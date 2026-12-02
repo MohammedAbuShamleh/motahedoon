@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
-/** التعريف الدائم للمجال وترجمتاه — نصّ منسَّق. الفارغ يبقى null: «بانتظار اعتماد التجمع». */
+/** التعريف الدائم للمجال وترجمتاه — نصّ منسَّق. الفارغ يبقى null: «بانتظار اعتماد الائتلاف». */
 final class PillarDetailsRequest extends AdminRequest
 {
     public const TRANSLATABLE = ['definition'];

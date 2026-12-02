@@ -70,12 +70,12 @@ export default function Dashboard({ counts, current, translations, emptyPillarDe
           <p className="border-t border-rule px-5 py-3 text-xs leading-5 text-ink/60">يظهر أعلى الموقع تنويه «ترجمة غير معتمدة» ما دامت في اللغة ترجمات لم تُعتمد، ويختفي تلقائياً حين تُعتمد كلّها.</p>
         </Card>
 
-        <Card title="نصوص بانتظار اعتماد التجمّع" tone="red">
+        <Card title="نصوص بانتظار اعتماد الائتلاف" tone="red">
           <div className="flex items-start gap-4">
             <span className="text-[2.6rem] font-black leading-none tabular-nums text-red">{emptyPillarDefinitions}</span>
             <p className="text-sm leading-7 text-ink/80">
-              من مجالات العمل بلا نصّ تعريفي حتى الآن. تظهر في الموقع بعبارة «بانتظار اعتماد التجمع» إلى أن يعتمد
-              التجمّع نصّها؛ لا تكتب مكانها نصّاً مؤقّتاً.
+              من مجالات العمل بلا نصّ تعريفي حتى الآن. تظهر في الموقع بعبارة «بانتظار اعتماد الائتلاف» إلى أن يعتمد
+              الائتلاف نصّها؛ لا تكتب مكانها نصّاً مؤقّتاً.
             </p>
           </div>
           <div className="mt-4"><LinkButton href="/admin/pillars" size="sm">مجالات العمل</LinkButton></div>

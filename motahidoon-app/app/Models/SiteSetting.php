@@ -7,7 +7,7 @@ use App\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** هوية التجمّع وإعدادات الموقع — صفّ واحد. */
+/** هوية الائتلاف وإعدادات الموقع — صفّ واحد. */
 class SiteSetting extends Model
 {
     use FlushesContentCache, HasTranslations;

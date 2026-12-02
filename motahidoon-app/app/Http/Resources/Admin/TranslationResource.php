@@ -12,7 +12,7 @@ final class TranslationResource extends JsonResource
 {
     /** تسميات أنواع السجلات في صفحة «مراجعة الترجمات» — بلغة المحرّر لا بمصطلحات البنية. */
     public const TYPES = [
-        'site_setting' => 'بيانات التجمّع',
+        'site_setting' => 'بيانات الائتلاف',
         'content_line' => 'نصوص التعريف',
         'partner' => 'مؤسسة شريكة',
         'pillar' => 'مجال عمل',

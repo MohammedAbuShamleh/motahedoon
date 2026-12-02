@@ -67,6 +67,10 @@ final class OverlayBuilder
         $this->put($out, 'partners', Partner::query()->ordered()->with($with)->get()
             ->mapWithKeys(fn (Partner $p) => [$p->slug => $p->translated('name', $locale)])
             ->filter()->all());
+        // مفتاح مستقلّ لا يغيّر شكل «partners» (اسم مقابل slug) الذي تقارنه content:verify
+        $this->put($out, 'partnerRoles', Partner::query()->ordered()->with($with)->get()
+            ->mapWithKeys(fn (Partner $p) => [$p->slug => $p->translated('role', $locale)])
+            ->filter()->all());
 
         $this->put($out, 'pillars', Pillar::query()->ordered()->with($with)->get()
             ->mapWithKeys(fn (Pillar $p) => [$p->slug => $this->fields([

@@ -39,7 +39,7 @@ final class PartnerService
                     $data['logo'] ?? null, $partner->logo_media_id, (bool) ($data['remove_logo'] ?? false), false, $by->id
                 ),
             ])->save();
-            $this->translations->syncFields($partner, $data['translations'] ?? null, ['name'], $by);
+            $this->translations->syncFields($partner, $data['translations'] ?? null, ['name', 'role'], $by);
 
             return $partner;
         });

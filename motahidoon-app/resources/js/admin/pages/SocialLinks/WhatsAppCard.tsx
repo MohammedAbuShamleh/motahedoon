@@ -53,7 +53,7 @@ export function WhatsAppCard({ settings, orgName }: { settings: WhatsAppSettings
               error={e[`whatsapp_text.${l.key}`]} />
           ))}
           <p className="text-xs leading-6 text-ink/60">
-            اكتب <span dir="ltr" className="font-mono font-bold">:org</span> ليُستبدل باسم التجمّع بلغة الصفحة. الحقل الفارغ يعود إلى النصّ الافتراضي.
+            اكتب <span dir="ltr" className="font-mono font-bold">:org</span> ليُستبدل باسم الائتلاف بلغة الصفحة. الحقل الفارغ يعود إلى النصّ الافتراضي.
           </p>
         </fieldset>
 

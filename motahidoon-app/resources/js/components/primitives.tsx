@@ -69,7 +69,7 @@ export function Slot({ label, state }: { label: string; state?: string }) {
   return (
     <div className="slot">
       <p className="slot__label">{label}</p>
-      <p className="slot__state">{state ?? U("بانتظار اعتماد التجمع")}</p>
+      <p className="slot__state">{state ?? U("بانتظار اعتماد الائتلاف")}</p>
     </div>
   );
 }

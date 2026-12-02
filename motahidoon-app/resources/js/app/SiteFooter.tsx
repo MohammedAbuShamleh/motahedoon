@@ -6,13 +6,24 @@ import { BRAND_COLORS, SocialIcon, socialName, themeAttrs } from "@/components/S
 export function SiteFooter() {
   const { org, contact, mediaOffice, footerData, locale, social } = useSite();
   const U = useU();
-  const PENDING = U("بانتظار اعتماد التجمع");
+  const PENDING = U("بانتظار اعتماد الائتلاف");
   const keep = (p: string) => (locale === "ar" ? p : `${p}?lang=${locale}`);
 
   /* الحقل الفارغ لا يُخفى: يظهر خانة محجوزة موسومة.
      هذا قرار تصميم قائم — لا يُخترع بديل ولا يُحذف السطر. */
-  const pending = (value: string | null, label: string) =>
-    value ? <li>{value}</li> : <li className="footer__pending">{label} — {PENDING}</li>;
+  const pending = (value: string | null, label: string, href?: (v: string) => string, external = false) =>
+    value
+      ? (
+        <li>
+          {/* الحقل المعتمد رابطٌ فعّال: البريد يفتح رسالة، والهاتف يتّصل، والعنوان يفتح الخريطة.
+              الرقم والبريد لاتينيّان: يُعزلان باتجاه LTR فلا تنقلب أرقامهما في العربية */}
+          {href
+            ? <a href={href(value)} dir={external ? undefined : "ltr"}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{value}</a>
+            : value}
+        </li>
+      )
+      : <li className="footer__pending">{label} — {PENDING}</li>;
 
 
   return (
@@ -49,9 +60,10 @@ export function SiteFooter() {
           <div>
             <h2 className="footer__h">{U("التواصل")}</h2>
             <ul className="footer__list">
-              {pending(contact.email, U("البريد"))}
-              {pending(contact.phone, U("الهاتف"))}
-              {pending(contact.address, U("العنوان"))}
+              {pending(contact.email, U("البريد"), (v) => `mailto:${v.trim()}`)}
+              {pending(contact.phone, U("الهاتف"), (v) => `tel:${v.replace(/[^\d+]/g, "")}`)}
+              {pending(contact.address, U("العنوان"),
+                (v) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}`, true)}
               {/* روابط التواصل: كلّ ما يُضاف من اللوحة يظهر هنا تلقائياً بترتيبه
                   وبالنمط المختار. القسم المُطفأ من اللوحة لا يظهر أصلاً — ولا
                   خانته المحجوزة (قرار صريح بالإخفاء، لا حقل ناقص). */}
