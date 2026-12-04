@@ -74,11 +74,13 @@ export function Slot({ label, state }: { label: string; state?: string }) {
   );
 }
 
-export function Filled({ label, value }: { label: string; value: string }) {
+export function Filled({ label, value, dir }: { label: string; value: string; dir?: "ltr" }) {
   return (
     <div className="slot">
       <p className="slot__label">{label}</p>
-      <p className="slot__state">{value}</p>
+      {/* القيم اللاتينية (الهاتف والبريد) تُعزل باتجاه LTR داخل السطر العربي،
+          وإلا رُسمت «+» الهاتف على اليمين بعد الأرقام */}
+      <p className="slot__state">{dir ? <bdi dir={dir}>{value}</bdi> : value}</p>
     </div>
   );
 }

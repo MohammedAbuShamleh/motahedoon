@@ -504,13 +504,13 @@ export function Reports({
    الحقل الفارغ يظهر خانة محجوزة ولا يُخفى ولا يُملأ ببديل. */
 type Tone = "green" | "olive" | "red";
 
-function ContactBar({ icon, label, value, tone }: {
-  icon: React.ReactNode; label: string; value: string | null; tone: Tone;
+function ContactBar({ icon, label, value, tone, dir }: {
+  icon: React.ReactNode; label: string; value: string | null; tone: Tone; dir?: "ltr";
 }) {
   return (
     <li className={`shub__bar shub__bar--${tone}`}>
       <span className="shub__ico" aria-hidden="true">{icon}</span>
-      {value ? <Filled label={label} value={value} /> : <Slot label={label} />}
+      {value ? <Filled label={label} value={value} dir={dir} /> : <Slot label={label} />}
     </li>
   );
 }
@@ -563,9 +563,9 @@ export function Support() {
 
         <section className="shub__reach" aria-label={U("التواصل")}>
           <ul className="shub__list stagger">
-            <ContactBar tone="green" label={U("البريد")} value={c.email}
+            <ContactBar tone="green" label={U("البريد")} value={c.email} dir="ltr"
               icon={<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>} />
-            <ContactBar tone="olive" label={U("الهاتف")} value={c.phone && displayPhone(c.phone)}
+            <ContactBar tone="olive" label={U("الهاتف")} value={c.phone && displayPhone(c.phone)} dir="ltr"
               icon={<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>} />
             <ContactBar tone="red" label={U("العنوان")} value={c.address}
               icon={<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><path d="M12 6.4 14.6 9 12 11.6 9.4 9z" /></svg>} />
