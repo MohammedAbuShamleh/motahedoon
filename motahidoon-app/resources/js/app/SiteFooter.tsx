@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import { useSite, useU } from "@/lib/site";
+import { displayPhone, telHref } from "@/lib/phone";
 import type { CSSProperties } from "react";
 import { BRAND_COLORS, SocialIcon, socialName, themeAttrs } from "@/components/SocialIcon";
 
@@ -61,7 +62,7 @@ export function SiteFooter() {
             <h2 className="footer__h">{U("التواصل")}</h2>
             <ul className="footer__list">
               {pending(contact.email, U("البريد"), (v) => `mailto:${v.trim()}`)}
-              {pending(contact.phone, U("الهاتف"), (v) => `tel:${v.replace(/[^\d+]/g, "")}`)}
+              {pending(contact.phone && displayPhone(contact.phone), U("الهاتف"), telHref)}
               {pending(contact.address, U("العنوان"),
                 (v) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}`, true)}
               {/* روابط التواصل: كلّ ما يُضاف من اللوحة يظهر هنا تلقائياً بترتيبه

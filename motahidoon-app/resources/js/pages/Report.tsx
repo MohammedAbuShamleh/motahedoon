@@ -95,7 +95,7 @@ function CoverLines() {
 
 export default function Report({ report: rep, pillars, others }: Props) {
   const U = useU();
-  const { locale, donors } = useSite();
+  const { locale, donors, support } = useSite();
   const path = (x: string) => (locale === "ar" ? x : `${x}?lang=${locale}`);
 
   const chapters = pillars.filter((p) => rep.sections?.[p.id]);
@@ -320,9 +320,9 @@ export default function Report({ report: rep, pillars, others }: Props) {
           <p className="lead">{rep.appeal.lead}</p>
           <ReportList items={rep.appeal.items} variant="cards" />
           <div style={{ marginTop: "clamp(2rem,4vw,3rem)" }}>
-            {donors.donateUrl
-              ? <a className="btn btn--green" href={donors.donateUrl}
-                   target="_blank" rel="noopener">{donors.donateLabel}</a>
+            {support.url
+              ? <a className="btn btn--green" href={support.url}
+                   target="_blank" rel="noopener noreferrer">{donors.donateLabel}</a>
               : <Slot label={U("رابط الدعم")} />}
           </div>
         </RpSection>

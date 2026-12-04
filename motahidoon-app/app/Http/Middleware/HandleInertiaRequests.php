@@ -44,6 +44,9 @@ final class HandleInertiaRequests extends Middleware
             'footerData'  => $this->footerData(),
             // زرّ واتساب العائم: رابط محادثة جاهز بالرقم ونصّ بلغة الصفحة (config/site.php)
             'whatsapp'    => $this->whatsapp(),
+            // زرّ الدعم ورمز QR: الوجهة تُحسب بلغة الطلب (واتساب أو رابط يدوي)، والرمز
+            // يحمل العنوان الثابت /qr ما دامت له وجهة
+            'support'     => $this->support(),
             // روابط التواصل للتذييل: مخبّأة وتُبطَل عند أيّ حفظ من اللوحة
             'social'      => app(ContentCache::class)->remember('social', fn () => SocialLinkService::forFooter()),
         ]);
@@ -56,6 +59,18 @@ final class HandleInertiaRequests extends Middleware
     private function whatsapp(): ?string
     {
         return \App\Services\WhatsAppLink::url(app()->getLocale(), (string) $this->content->get('org.name'));
+    }
+
+    /** @return array{url: string|null, qrUrl: string|null} */
+    private function support(): array
+    {
+        $org = (string) $this->content->get('org.name');
+        $locale = app()->getLocale();
+
+        return [
+            'url' => \App\Services\SupportLink::support($locale, $org),
+            'qrUrl' => \App\Services\SupportLink::qrTarget($locale, $org) ? route('qr') : null,
+        ];
     }
 
     private function isAdmin(Request $request): bool

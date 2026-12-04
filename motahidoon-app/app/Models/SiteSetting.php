@@ -19,7 +19,7 @@ class SiteSetting extends Model
         'name', 'short_name', 'tagline', 'logo_full_media_id', 'logo_mark_media_id',
         'vision', 'mission', 'founding_year', 'media_office', 'governance',
         'contact_email', 'contact_phone', 'contact_address', 'social',
-        'social_enabled', 'social_style', 'social_theme',
+        'social_enabled', 'social_style', 'support_mode', 'qr_target', 'social_theme',
         'whatsapp_enabled', 'whatsapp_number', 'whatsapp_text',
         'donate_url', 'donate_qr_media_id', 'donate_label', 'home_metrics_count',
     ];

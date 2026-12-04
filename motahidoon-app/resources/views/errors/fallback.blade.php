@@ -18,7 +18,7 @@
       503 => ['الموقع قيد الصيانة', 'نعمل على تحديث الموقع، وسيعود خلال وقت قصير.'],
     ],
     'en' => [
-      'dir' => 'ltr', 'org' => 'Mutahidoon for Gaza Coalition', 'err' => 'Error', 'home' => 'Back to home', 'retry' => 'Reload page',
+      'dir' => 'ltr', 'org' => 'Motahedoon for Gaza Coalition', 'err' => 'Error', 'home' => 'Back to home', 'retry' => 'Reload page',
       403 => ['You do not have access to this page', 'This page is not available to you.'],
       404 => ['This page does not exist', 'The link does not match any area of work or any report on this site.'],
       419 => ['This page has expired', 'The page has been open for a long time. Reload it and try again.'],
@@ -27,7 +27,7 @@
       503 => ['The site is under maintenance', 'We are updating the site. It will be back shortly.'],
     ],
     'tr' => [
-      'dir' => 'ltr', 'org' => 'Gazze İçin Mutahidoon Koalisyonu', 'err' => 'Hata', 'home' => 'Ana sayfaya dön', 'retry' => 'Sayfayı yenile',
+      'dir' => 'ltr', 'org' => 'Gazze İçin Motahedoon Koalisyonu', 'err' => 'Hata', 'home' => 'Ana sayfaya dön', 'retry' => 'Sayfayı yenile',
       403 => ['Bu sayfaya erişim yetkiniz yok', 'Bu sayfa sizin için kullanılabilir değil.'],
       404 => ['Bu sayfa mevcut değil', 'Bağlantı sitedeki hiçbir çalışma alanı veya raporla eşleşmiyor.'],
       419 => ['Sayfanın süresi doldu', 'Sayfa uzun süredir açık. Yenileyip tekrar deneyin.'],

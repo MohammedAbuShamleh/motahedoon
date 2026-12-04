@@ -30,7 +30,7 @@ final class SiteSettingService
                 ...collect($data)->only([
                     'name', 'short_name', 'tagline', 'vision', 'mission', 'founding_year', 'media_office',
                     'governance', 'contact_email', 'contact_phone', 'contact_address', 'donate_url',
-                    'donate_label', 'home_metrics_count',
+                    'donate_label', 'home_metrics_count', 'support_mode', 'qr_target',
                 ])->all(),
                 'logo_full_media_id' => $this->image($data, 'logo_full', $s->logo_full_media_id, $by),
                 'logo_mark_media_id' => $this->image($data, 'logo_mark', $s->logo_mark_media_id, $by),

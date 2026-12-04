@@ -6,6 +6,14 @@ final class SiteSettingRequest extends AdminRequest
 {
     public const TRANSLATABLE = ['name', 'short_name', 'tagline', 'media_office', 'vision', 'mission', 'unapproved_notice'];
 
+    /** «+» واحدة في أوّل الرقم قبل التحقّق — تُكتب في آخره في الحقل العربي (App\Support\Phone) */
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('contact_phone')) {
+            $this->merge(['contact_phone' => \App\Support\Phone::normalize($this->input('contact_phone'))]);
+        }
+    }
+
     public function rules(): array
     {
         // روابط التواصل الاجتماعي صارت صفحة مستقلّة (SocialLinkController)
@@ -21,7 +29,10 @@ final class SiteSettingRequest extends AdminRequest
             'contact_email' => ['nullable', 'email', 'max:255'],
             'contact_phone' => ['nullable', 'string', 'max:64'],
             'contact_address' => ['nullable', 'string', 'max:512'],
-            'donate_url' => ['nullable', 'url', 'max:512'],
+            'support_mode' => ['required', \Illuminate\Validation\Rule::in(\App\Services\SupportLink::MODES)],
+            // الرابط اليدوي لازم حين يُختار وضع «رابط»
+            'donate_url' => ['nullable', 'required_if:support_mode,url', 'url:http,https', 'max:512'],
+            'qr_target' => ['nullable', 'url:http,https', 'max:512'],
             'donate_label' => ['required', 'string', 'max:255'],
             'home_metrics_count' => ['required', 'integer', 'min:0', 'max:12'],
             ...$this->imageRules('logo_full', 4096),

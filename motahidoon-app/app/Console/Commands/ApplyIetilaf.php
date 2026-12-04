@@ -154,7 +154,7 @@ final class ApplyIetilaf extends Command
 
         $run = function () use (&$renamed, &$filled, $dry): void {
             $renamed = $this->renameEverywhere($dry);
-            $filled = $this->fillPending($dry) + $this->applyEdits($dry);
+            $filled = $this->fillPending($dry) + $this->applyEdits($dry) + $this->fixTypos($dry);
         };
 
         if ($dry) {
@@ -248,6 +248,83 @@ final class ApplyIetilaf extends Command
         }
 
         return $count;
+    }
+
+    /**
+     * أخطاء إدخال رُصدت في الموقع المنشور (2026-12-04):
+     *  · الهاتف بـ«+» في آخره («905530827711+») — كُتب في حقل من اليمين؛
+     *    رابط tel: به لا يتّصل. تُنقل «+» إلى أوّله.
+     *  · «motahedoonfor Gaza Coalition» بلا مسافة في اسم الائتلاف المترجَم،
+     *    ومنه إلى عنوان الصفحة ورسالة واتساب الجاهزة (تأخذ الاسم مكان :org)،
+     *    وتهجئات الاسم اللاتيني المختلفة — كلّها إلى «Motahedoon» (spellName).
+     */
+    /** مرشّح أوّلي سريع في SQL؛ الحسم لـspellName */
+    private const NAME_LIKE = ['%utahid%', '%otahid%', '%utahed%', '%otahed%', '%otahedd%'];
+
+    /**
+     * تهجئة الاسم اللاتيني الموحّدة «Motahedoon» (بطلب صاحب المشروع 2026-12-04،
+     * على نطاق motahedoon.ps): Mutahidoon وmotahidoon وMutahedoon وmotaheddon…
+     * و«motahedoonfor» الملتصقة تُفكّ إلى «Motahedoon for». الاسم وحده يُمسّ:
+     * ما كان جزءاً من مسار أو رابط أو بريد (mutahidoon-mark.png، motahedoon.ps)
+     * يبقى كما هو — تغييره يكسر الصور والروابط.
+     */
+    public static function spellName(string $v): string
+    {
+        return (string) preg_replace_callback(
+            '/(?<![\w\/\-.@])[Mm][ou]ta?h[ie]d+[ou]+n(for)?(?![\w\-.@\/])/u',
+            fn (array $m) => isset($m[1]) && $m[1] !== '' ? 'Motahedoon for' : 'Motahedoon',
+            $v,
+        );
+    }
+
+    private function fixTypos(bool $dry): int
+    {
+        $n = 0;
+        $s = DB::table('site_settings')->first();
+        if ($s && is_string($s->contact_phone) && preg_match('/^\s*([^+]*?)\s*\+\s*$/u', $s->contact_phone, $m) && $m[1] !== '') {
+            $fixed = '+'.$m[1];
+            $this->line("  الهاتف: {$s->contact_phone} ← {$fixed}");
+            $n++;
+            if (! $dry) {
+                DB::table('site_settings')->where('id', $s->id)->update(['contact_phone' => $fixed]);
+            }
+        }
+
+        // الترجمات، ونصوص إعدادات الموقع (ومنها نصّ واتساب إن حُفظ في القاعدة)
+        foreach (DB::table('translations')->where(function ($q): void {
+            foreach (self::NAME_LIKE as $like) {
+                $q->orWhere('value', 'like', $like);
+            }
+        })->get(['id', 'value']) as $t) {
+            if (! is_string($t->value) || ($fixed = self::spellName($t->value)) === $t->value) {
+                continue;
+            }
+            $this->line("  تهجئة الاسم: translations#{$t->id}");
+            $n++;
+            if (! $dry) {
+                DB::table('translations')->where('id', $t->id)->update(['value' => $fixed]);
+            }
+        }
+        if ($s) {
+            $cols = collect(Schema::getColumns('site_settings'))
+                ->filter(fn (array $c) => preg_match('/char|text|json/i', $c['type_name']))->pluck('name');
+            $changes = [];
+            foreach ($cols as $c) {
+                $v = $s->{$c} ?? null;
+                if (is_string($v) && ($fixed = self::spellName($v)) !== $v) {
+                    $changes[$c] = $fixed;
+                }
+            }
+            if ($changes !== []) {
+                $this->line('  تهجئة الاسم: site_settings.'.implode(', ', array_keys($changes)));
+                $n += count($changes);
+                if (! $dry) {
+                    DB::table('site_settings')->where('id', $s->id)->update($changes);
+                }
+            }
+        }
+
+        return $n;
     }
 
     private function applyEdits(bool $dry): int

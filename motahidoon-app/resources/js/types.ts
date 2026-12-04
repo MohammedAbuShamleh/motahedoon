@@ -157,6 +157,8 @@ export interface SharedProps {
   whatsapp: string | null;
   /** روابط التواصل للتذييل: الإظهار والنمط والروابط المنشورة (صفحة «روابط التواصل» في اللوحة) */
   social: SocialFooter;
+  /** زرّ الدعم (واتساب أو رابط يدوي) وعنوان رمز QR الثابت (/qr) — SupportLink */
+  support: { url: string | null; qrUrl: string | null };
   footerData: {
     pillars: { id: string; short: string }[];
     partners: { name: string }[];

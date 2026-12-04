@@ -1,5 +1,6 @@
 import { Head, router } from "@inertiajs/react";
 import { AdminLayout } from "../../components/AdminLayout";
+import { displayPhone, telHref } from "@/lib/phone";
 import { Badge, Button, Card, DeleteButton, Empty, PageHeader, Pagination } from "../../components/ui";
 
 type Message = {
@@ -34,7 +35,7 @@ export default function Index({ messages, unread }: { messages: Paged; unread: n
                 </div>
                 <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {m.email && <a className="text-green hover:text-olive" dir="ltr" href={`mailto:${m.email}`}>{m.email}</a>}
-                  {m.phone && <a className="text-green hover:text-olive" dir="ltr" href={`tel:${m.phone.replace(/[^\d+]/g, "")}`}>{m.phone}</a>}
+                  {m.phone && <a className="text-green hover:text-olive" dir="ltr" href={telHref(m.phone)}>{displayPhone(m.phone)}</a>}
                 </p>
                 <p className="mt-2 whitespace-pre-line text-sm leading-7 text-ink/80">{m.message}</p>
                 <div className="mt-3 flex flex-wrap gap-2">

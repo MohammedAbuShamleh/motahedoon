@@ -16,6 +16,14 @@ final class ContactRequest extends FormRequest
         return true;
     }
 
+    /** «+» واحدة في أوّل الرقم قبل التحقّق — تُكتب في آخره في الحقل العربي (App\Support\Phone) */
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('phone')) {
+            $this->merge(['phone' => \App\Support\Phone::normalize($this->input('phone'))]);
+        }
+    }
+
     public function rules(): array
     {
         return [

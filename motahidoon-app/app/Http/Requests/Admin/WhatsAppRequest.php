@@ -9,6 +9,14 @@ namespace App\Http\Requests\Admin;
  */
 final class WhatsAppRequest extends AdminRequest
 {
+    /** «+» واحدة في أوّل الرقم قبل التحقّق — تُكتب في آخره في الحقل العربي (App\Support\Phone) */
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('whatsapp_number')) {
+            $this->merge(['whatsapp_number' => \App\Support\Phone::normalize($this->input('whatsapp_number'))]);
+        }
+    }
+
     public function rules(): array
     {
         return [

@@ -10,6 +10,9 @@ import { useSpotlight } from "@/hooks/useSpotlight";
 import { SpotCount } from "@/components/spot";
 import { Nums } from "@/lib/nums";
 import { COUNTS, useCount, useSite, useU } from "@/lib/site";
+import { displayPhone } from "@/lib/phone";
+import { QrCode } from "@/components/QrCode";
+import { SocialIcon } from "@/components/SocialIcon";
 import { Icon } from "@/components/Icon";
 import {
   Fact, FigureCell, Filled, Seal, Section, SectionHead, Slot,
@@ -514,22 +517,18 @@ function ContactBar({ icon, label, value, tone }: {
 
 export function Support() {
   const U = useU();
-  const { donors: d, contact: c } = useSite();
+  const { donors: d, contact: c, support } = useSite();
   return (
     <Section id="support" head={<SectionHead title={U("الدعم والتواصل")} />}>
       <div className="shub">
         <section className="shub__give" aria-label={U("رابط الدعم")}>
-          <div className="shub__donate">
-            <span className="shub__mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
-            </span>
-            {d.donateUrl
-              ? <a className="btn btn--light" href={d.donateUrl} target="_blank" rel="noopener">{d.donateLabel}</a>
-              : <Slot label={U("رابط الدعم")} />}
-          </div>
+          {/* الرمز في الأعلى وتسميته، والزرّ بعرض البطاقة تحته (اختيار صاحب المشروع 2026-12-04) */}
           <figure className="shub__qr">
             <span className="shub__frame">
-              {d.donateQr
+              {/* الرمز يُولَّد من العنوان الثابت /qr الذي يحوّل إلى وجهة اللوحة */}
+              {support.qrUrl
+                ? <QrCode className="shub__qrcode" value={support.qrUrl} title={U("كود QR للدعم")} />
+                : d.donateQr
                 ? <img src={`/${d.donateQr}`} alt={U("كود QR للدعم")} loading="lazy" decoding="async" />
                 : (
                   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -538,15 +537,35 @@ export function Support() {
                   </svg>
                 )}
             </span>
-            {!d.donateQr && <figcaption><Slot label={U("كود QR")} /></figcaption>}
+            {support.qrUrl || d.donateQr
+              ? <figcaption className="shub__qrcap">{U("كود QR للدعم")}</figcaption>
+              : <figcaption><Slot label={U("كود QR")} /></figcaption>}
           </figure>
+          <div className="shub__donate">
+            {/* الوجهة من اللوحة: محادثة واتساب كالزرّ العائم، أو رابط يدوي */}
+            {support.url
+              ? (
+                <a className="shub__cta" href={support.url} target="_blank" rel="noopener noreferrer">
+                  {/* الأيقونة في أوّل الزرّ: واتساب بأيقونته، والرابط اليدوي بقلب الدعم */}
+                  {/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(support.url)
+                    ? <SocialIcon platform="whatsapp" className="shub__cta-ico" />
+                    : (
+                      <svg className="shub__cta-ico shub__cta-heart" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+                      </svg>
+                    )}
+                  <span>{d.donateLabel}</span>
+                </a>
+              )
+              : <Slot label={U("رابط الدعم")} />}
+          </div>
         </section>
 
         <section className="shub__reach" aria-label={U("التواصل")}>
           <ul className="shub__list stagger">
             <ContactBar tone="green" label={U("البريد")} value={c.email}
               icon={<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>} />
-            <ContactBar tone="olive" label={U("الهاتف")} value={c.phone}
+            <ContactBar tone="olive" label={U("الهاتف")} value={c.phone && displayPhone(c.phone)}
               icon={<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>} />
             <ContactBar tone="red" label={U("العنوان")} value={c.address}
               icon={<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><path d="M12 6.4 14.6 9 12 11.6 9.4 9z" /></svg>} />

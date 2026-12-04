@@ -5,6 +5,7 @@ use App\Http\Controllers\Site\AboutController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\PillarController;
+use App\Http\Controllers\Site\QrController;
 use App\Http\Controllers\Site\ReportController;
 use App\Http\Controllers\Site\StatsController;
 use App\Http\Controllers\Site\VideoController;
@@ -17,6 +18,8 @@ use Illuminate\Support\Facades\Route;
 | ?id=report تماماً.
 */
 Route::get('/', HomeController::class)->name('home');
+// العنوان الثابت الذي يحمله رمز QR — وجهته تُضبط من اللوحة (SupportLink)
+Route::get('/qr', QrController::class)->name('qr');
 Route::get('/about', AboutController::class)->name('about');
 Route::get('/p/{slug}', PillarController::class)->name('pillar');
 Route::get('/reports', ReportController::class)->name('reports');

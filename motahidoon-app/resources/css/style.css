@@ -3149,8 +3149,10 @@ html.js-reveal .reveal:not(.is-in) .rhub__item.is-cur::before { transform: scale
 
 /* ---------- الدعم: لوح أخضر ---------- */
 .shub__give {
-  display: flex; flex-direction: column; justify-content: center;
-  gap: clamp(1.1rem, 2.2vw, 1.5rem);
+  /* بطاقة رأسية (اختيار صاحب المشروع 2026-12-04): الرمز في الوسط أعلاها
+     وتسميته، والزرّ بعرض البطاقة في أسفلها — لا عناصر عائمة ولا فراغ جانبي */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(1.25rem, 2.6vw, 1.75rem);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   border-radius: var(--r);
   background: var(--green); color: var(--bg);
@@ -3161,30 +3163,46 @@ html.js-reveal .reveal:not(.is-in) .rhub__item.is-cur::before { transform: scale
 }
 html.js-reveal .reveal:not(.is-in) .shub__give { clip-path: inset(0 0 0 100% round var(--r)); }
 html.is-ltr.js-reveal .reveal:not(.is-in) .shub__give { clip-path: inset(0 100% 0 0 round var(--r)); }
-.shub__donate { display: flex; align-items: center; gap: 1rem; }
+.shub__donate { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
 /* على الأخضر: الورقي الكامل وحده يتجاوز 4.5:1 — والنقطة المعيّنية ورقيّة */
 .shub__give .slot { margin: 0; padding: 0; border: 0; background: none; }
 .shub__give .slot__label, .shub__give .slot__state { color: var(--bg); }
 .shub__give .slot__state::before { background: var(--bg); }
 .shub__give :focus-visible { outline-color: var(--bg); }
-.shub__mark {
-  display: grid; place-items: center; flex: none;
-  inline-size: 2.75rem; aspect-ratio: 1;
+
+/* زرّ الدعم: مربّع ليّن بعرض البطاقة — لغة أزرار الموقع — الأيقونة في
+   أوّله والنصّ بعدها، والمجموعة في الوسط؛ يقلب إلى الحبري عند المرور */
+.shub__cta {
+  display: flex; align-items: center; justify-content: center; gap: .65rem;
+  padding: 1rem 1.25rem;
   border-radius: var(--r-sm);
   background: var(--bg); color: var(--green);
+  font-size: 1.05rem; font-weight: 800; line-height: 1.35;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -16px rgba(26,26,26,.55);
+  transition: background-color .25s ease, color .25s ease, transform .2s var(--ease-glass);
+}
+.shub__cta:hover { background: var(--ink); color: var(--bg); }
+.shub__cta:active { transform: scale(.98); }
+.shub__cta:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+.shub__cta-ico { flex: none; inline-size: 1.35rem; block-size: 1.35rem; }
+.shub__cta-heart { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* الرمز: إطار المسح فوق تسمية قصيرة، في وسط البطاقة */
+.shub__qr {
+  display: flex; flex-direction: column; align-items: center; gap: .65rem;
+  margin: 0;
+}
+.shub__qrcap {
+  font-size: .85rem; font-weight: 700; line-height: 1.4;
+  color: var(--bg); text-align: center;   /* الورقي الكامل وحده فوق 4.5:1 على الأخضر */
 }
 
-.shub__qr {
-  display: flex; align-items: center; gap: 1rem;
-  margin: 0;
-  padding-top: clamp(1.1rem, 2.2vw, 1.5rem);
-  border-top: var(--line) solid rgba(252,252,250,.3);
-}
 /* إطار المسح: أربع زوايا من خطوط ورقية، يستقرّ من تصغير خفيف */
 .shub__frame {
   --c: var(--bg); --l: 1.1rem; --w: 2px;
   display: grid; place-items: center; flex: none;
-  inline-size: 6.5rem; aspect-ratio: 1;
+  inline-size: clamp(8rem, 12vw, 9.5rem); aspect-ratio: 1;
   background:
     linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--w),
     linear-gradient(var(--c), var(--c)) 0 0 / var(--w) var(--l),
@@ -3205,6 +3223,13 @@ html.js-reveal .reveal:not(.is-in) .shub__frame { opacity: 0; transform: scale(.
 .shub__frame img {
   inline-size: 82%; block-size: 82%; object-fit: contain;
   background: var(--bg); padding: .35rem; border-radius: 4px;
+}
+/* رمز QR المولَّد: قواعد الأيقونة أعلاه (حجم 52%، خطّ، شفافية) تفسد قراءته —
+   يُلغى أثرها كلّه: ألوانه من وسومه، بلا خطّ، معتم تماماً، بحجم الصورة نفسه */
+.shub__frame svg.shub__qrcode {
+  inline-size: 82%; block-size: 82%;
+  stroke: none; opacity: 1;
+  border-radius: 4px;
 }
 .shub__qr figcaption { min-width: 0; }
 
@@ -4517,7 +4542,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .shub__give .slot__label, .shub__give .slot__state { color: #1A1A1A !important; }
   .shub__give .slot__state::before { background: #1A1A1A !important; }
   .shub__frame { --c: rgba(26,26,26,.45); }
-  .shub__frame svg { stroke: #1A1A1A; }
+  .shub__frame svg:not(.shub__qrcode) { stroke: #1A1A1A; }
   .plate__img, .fstage__frame { break-inside: avoid; }
 }
 
