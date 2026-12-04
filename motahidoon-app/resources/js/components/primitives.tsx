@@ -74,11 +74,14 @@ export function Slot({ label, state }: { label: string; state?: string }) {
   );
 }
 
-export function Filled({ label, value }: { label: string; value: string }) {
+/* ltr: للقيم اللاتينية (الهاتف والبريد). تُعزل القيمة وحدها باتجاه LTR
+   فلا تقفز علامة + إلى آخر الرقم في سياق عربي، ويبقى السطر نفسه بمحاذاة
+   البطاقة — كما يفعل التذييل. */
+export function Filled({ label, value, ltr = false }: { label: string; value: string; ltr?: boolean }) {
   return (
     <div className="slot">
       <p className="slot__label">{label}</p>
-      <p className="slot__state">{value}</p>
+      <p className="slot__state">{ltr ? <bdi dir="ltr">{value}</bdi> : value}</p>
     </div>
   );
 }
