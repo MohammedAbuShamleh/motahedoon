@@ -16,7 +16,7 @@ final class ImpactRequest extends AdminRequest
     {
         return [
             ...$this->translationRules(self::TRANSLATABLE, 512),
-            ...$this->childTranslationRules('metrics', ['label', 'unit']),
+            ...$this->childTranslationRules('metrics', ['label', 'unit', 'prefix']),
             ...$this->childTranslationRules('highlight', ['body']),
             ...$this->childTranslationRules('reading', ['term', 'body']),
 

@@ -1,0 +1,154 @@
+{
+  "donors": {
+    "donateLabel": "Gelecek çeyreği destekleyin"
+  },
+  "contact": {
+    "address": "Gazze – Filistin"
+  },
+  "reports": {
+    "harvest-2026": {
+      "intro": [
+        "İnsani ve eğitsel çalışma, bütün boyutları bir araya gelmedikçe bağları sağlamlaşmayan, her yönüyle bütünlüklü yüce bir misyondur. İnsan, ihtiyaçların dengesi üzerine kurulu bir bütündür: Beden gıdaya, ilaca ve sağlığa muhtaçtır; ruh Kur'an'ın nuruyla beslenir; akıl ilimle gelişir; hayat ise samimi davet ve muhtaçlarla yetimlere gösterilen ilgiyle düzene girer. Bütün bunlar, Gazze Şeridi'nde çeşitli kurumsal çalışmaları tek bir dayanışma sistemi içinde buluşturur: davet ve şer'î eğitim, Kur'an öğretimi ve terbiye, kadın çalışmaları, okul eğitimi, insani yardım, tıbbi ve psikolojik bakım ile dijital medya. Bu çabalar dağınık faaliyetlerle sınırlı kalmadı; takip ve yetiştirme sistemleri kurmaya, idari ve dijital araçlar geliştirmeye, ortaklıkları genişletmeye ve etkiyi derinleştirmeye uzandı.",
+        "Bu tablonun en önünde Sufarâu'd-Da've Ekibi'nin sahadaki ve ilmî çalışmaları yer aldı; Dâru'l-İtkân'ın hıfz, itkân ve Kur'anî terbiye programları bunu tamamladı; ardından Vâhatü'l-Usra'nın aile ve çocuk bakımı ile kadın çalışmaları geldi. İnsani alanda Sâid İnsani Kalkınma Derneği geniş çaplı yardım ve kalkınma müdahaleleri gerçekleştirirken, El-Hamd Tıp Merkezi uzman ve toplumsal hizmetler sunmayı sürdürdü; Medya Ofisi ise bu emeğin büyük bölümünü belgeleyerek geniş bir dijital kitleye ulaştırdı."
+      ],
+      "metrics": [
+        { "prefix": "En az" },
+        { "prefix": "En az" },
+        { "prefix": "En az" },
+        {},
+        { "prefix": "En az" }
+      ],
+      "sections": {
+        "dawah": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Sufarâu'd-Da've Ekibi",
+                "figures": [
+                  { "prefix": "En az", "label": "vaaz dersi" },
+                  { "prefix": "En az", "label": "davet hutbesi" },
+                  { "prefix": "En az", "label": "davet turu" },
+                  { "label": "davet ziyareti" },
+                  { "label": "sabit merkezî ilim meclisi" }
+                ],
+                "note": {
+                  "text": "<p>Davet ve ilim çalışmaları başarıların başında geldi: İnsanlara doğrudan ulaşmak, program ve etkinlikler düzenlemek, davetçileri ve ilim talebelerini yetiştirmek, ilmî süreçleri kalıcı hâle getirmek bir araya getirildi ve bunların tamamı idari ve medya takibiyle desteklendi. Rakamlar, davet hareketinin büyüklüğünü ve çeşitliliğinin genişliğini yansıtıyor: dersten hutbeye, turdan ziyarete, buluşma ve davet haftalarından ilim halkalarına ve nitelikli eğitimlere kadar.</p>"
+                }
+              },
+              {
+                "title": "Besâir İslamî İlimler Enstitüsü",
+                "figures": [
+                  { "label": "kız ve erkek öğrenci (592 kız, 368 erkek)" },
+                  { "label": "diploma derecesiyle mezun" },
+                  { "prefix": "En az", "label": "görsel ve işitsel ders ve ilmî materyal" },
+                  { "label": "öğrencinin akademik diploması var" }
+                ],
+                "note": {
+                  "term": "Engelleri aşan ileri akademik eğitim",
+                  "text": "<p>Enstitü, kapsamlı Moodle eğitim platformunu ve uzmanlık etkileşim gruplarını başarıyla yönetip güncelledi; ikinci dönemi, kesintiler ve yerinden edilme koşullarına meydan okuyan modern ve etkileşimli bir eğitim yöntemiyle eksiksiz tamamladı.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "quran": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Dâru'l-İtkân Kur'an Öğretimi",
+                "figures": [
+                  { "label": "kız ve erkek öğrenci; bunların 2,700'ü kız, 2,286'sı erkek — Şerit'in bütün vilayetlerinde" },
+                  { "prefix": "En az", "label": "Kur'an merkezi ve hafızlar divanı" },
+                  { "prefix": "En az", "label": "kadın ve erkek personel" },
+                  { "label": "Kur'an-ı Kerim'i ezberlemeyi tamamlayan kadın ve erkek hafız" },
+                  { "prefix": "En az", "label": "cüz itkânlı tekrar" }
+                ],
+                "note": {
+                  "text": "<p>Dâru'l-İtkân; hıfz, tekrar ve sınavı, kadın ve erkek muhaffızların mesleki yetiştirilmesini, eğitsel programları, merkezlerin denetimini, toplumsal ortaklıkları ve medyayı bir araya getiren geniş ölçekli bir Kur'an eğitimi modeli sundu.</p>"
+                }
+              },
+              {
+                "title": "Kur'an ile Terbiye",
+                "figures": [
+                  { "label": "eğitsel vaaz" },
+                  { "label": "ilmî ders" },
+                  { "label": "eğitsel yarışma" },
+                  { "label": "seçkin yetenek" }
+                ],
+                "note": {
+                  "text": "<p>Kur'an ile Terbiye bölümü, Kur'an'ı bir hayat programı, imanı da davranışın ve amelin temeli edinen bütünlüklü bir Kur'anî şahsiyet inşa etmeyi amaçlar. Öğretim, tezkiye, eğitim ve uygulamayı birleştiren sistemli eğitsel ve ilmî programlarla akideyi, değerleri ve adabı kazandırır. Ayrıca Kur'anî yetenekleri keşfedip geliştirir; örnek hafızı, yetkin imamı, etkili öğretmeni ve bilinçli davetçiyi yetiştirir — ta ki Kur'an onların ilminde, ahlakında ve topluma etkisinde canlı kalsın.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "family": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Vâhatü'l-Usra Derneği",
+                "figures": [
+                  { "prefix": "En az", "label": "psikolojik rahatlama programlarındaki kadın ve çocuk" },
+                  { "prefix": "En az", "label": "Kur'an okuma halkası" },
+                  { "prefix": "En az", "label": "kadınlara yönelik davet dersi" },
+                  { "label": "kefalet altındaki kadın davetçi" }
+                ],
+                "note": {
+                  "text": "<p>Veriler, merkezî temel çalışmalar ile vilayetlerdeki uygulama arasında paylaşılmış bir çalışmayı gösteriyor; eğitsel, ilmî ve davet süreçlerine, kadın davetçilerin desteklenmesine, eğitsel mesajlara, sosyal faaliyetlere ve çevrim içi çalışmaya özen gösterildi. Bu alanın önemi, kadınlara ve genç kızlara bilinç inşasını, değerlerin güçlendirilmesini, yetkinleştirmeyi ve öğrenmeyle kalıcı bağı birleştiren programlarla ulaşmasında yatıyor.</p>"
+                }
+              },
+              {
+                "title": "Yetimlere Kapsamlı Bakım",
+                "figures": [
+                  { "label": "projenin ilk aşamasında hedeflenen yetim" },
+                  { "label": "seviyeli, geliştirilmiş ilmî ve eğitsel müfredat" },
+                  { "prefix": "Süre", "value": "4–10", "label": "yıl boyunca yetime bütüncül bakım ve takip" },
+                  { "prefix": "Yaş", "value": "6–12", "label": "yetimin programa katılım yaşı" }
+                ],
+                "note": {
+                  "text": "<p>Dâru'l-İtkân, Vâhatü'l-Usra ve Sâid dernekleri arasında ortak yürütülen Yetimlere Kapsamlı Bakım projesi başlatıldı. Proje, yetimlere eğitsel ve öğretimsel bakımı, ailelerine ise psikolojik ve sosyal desteği birleştiren bütünlüklü bir model sunuyor; yetime bakım konusunda Peygamber'in (s.a.v.) rehberliğinden ilham alıyor.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "relief": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Sâid İnsani Kalkınma Derneği",
+                "figures": [
+                  { "prefix": "En az", "label": "yararlanım" },
+                  { "prefix": "En az", "label": "yardım, sosyal ve mevsimlik proje" },
+                  { "prefix": "En az", "label": "yardım sektöründe yararlanım" },
+                  { "label": "sürekli kefalet altındaki kişi" },
+                  { "label": "sağlık sektöründe yararlanım" },
+                  { "prefix": "En az", "label": "mevsimlik projelerden yararlanım" },
+                  { "prefix": "En az", "label": "tek seferlik kefaletten yararlanan yetim ve iffetli aile; 600'ü aşkın nakdî kefalet ve bütüncül bakım projesi kapsamında" }
+                ],
+                "note": {
+                  "text": "<p>Müdahaleler acil yardım, yetim kefaleti ve sosyal bakım ile sağlık sektörüne dağıldı.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "health": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "El-Hamd Tıp Merkezi",
+                "figures": [
+                  { "prefix": "Yaklaşık", "label": "12 klinik ve bölümde tıbbi ziyaret ve hizmet" },
+                  { "label": "“Cüzûr” (Kökler) projesi kapsamında tıbbi hizmet" },
+                  { "label": "maddi durumu zayıf hastalara hizmet" },
+                  { "label": "kefalet altındaki yetimlere hizmet" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

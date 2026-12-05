@@ -56,7 +56,7 @@ final class ImpactController extends Controller
                 'metrics' => $report->metrics
                     ->map(fn (ReportMetric $m) => [
                         ...$m->only(['id', 'value', 'prefix', 'unit', 'label', 'accent']),
-                        'translations' => Translations::of($m, ['label', 'unit']),
+                        'translations' => Translations::of($m, ['label', 'unit', 'prefix']),
                     ])->all(),
                 'highlight' => $lines(ReportLineGroup::Highlight),
                 'reading' => $lines(ReportLineGroup::Reading),

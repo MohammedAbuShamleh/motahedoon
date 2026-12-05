@@ -53,6 +53,9 @@ final class OverlayBuilder
             'name' => $t('name'), 'shortName' => $t('short_name'), 'tagline' => $t('tagline'),
         ]));
         $this->put($out, 'mediaOffice', $t('media_office'));
+        // نصّ زرّ الدعم والعنوان: يُدمجان فوق العربية في LocalizeContent
+        $this->put($out, 'donors', $this->fields(['donateLabel' => $t('donate_label')]));
+        $this->put($out, 'contact', $this->fields(['address' => $t('contact_address')]));
         $this->put($out, 'intro', $this->bodies($lines->get(ContentLineGroup::Intro->value)));
         $story = $this->bodies($lines->get(ContentLineGroup::Story->value));
         $this->put($out, 'founding', $story === [] ? [] : ['story' => $story]);
@@ -115,6 +118,7 @@ final class OverlayBuilder
             $metrics = $r->metrics->map(fn (ReportMetric $m) => $this->fields([
                 'label' => $m->translated('label', $this->locale),
                 'unit' => $m->translated('unit', $this->locale),
+                'prefix' => $m->translated('prefix', $this->locale),   // «أكثر من» ← «More than»
             ]));
             if ($metrics->contains(fn (array $m) => $m !== [])) {
                 $node['metrics'] = $metrics->all();

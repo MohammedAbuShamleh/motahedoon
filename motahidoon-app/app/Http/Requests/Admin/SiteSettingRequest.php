@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin;
 
 final class SiteSettingRequest extends AdminRequest
 {
-    public const TRANSLATABLE = ['name', 'short_name', 'tagline', 'media_office', 'vision', 'mission', 'unapproved_notice'];
+    public const TRANSLATABLE = ['name', 'short_name', 'tagline', 'media_office', 'vision', 'mission', 'unapproved_notice', 'donate_label', 'contact_address'];
 
     /** «+» واحدة في أوّل الرقم قبل التحقّق — تُكتب في آخره في الحقل العربي (App\Support\Phone) */
     protected function prepareForValidation(): void

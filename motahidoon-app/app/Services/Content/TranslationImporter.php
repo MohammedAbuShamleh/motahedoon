@@ -22,11 +22,25 @@ final class TranslationImporter
 {
     private string $locale = 'en';
 
-    /** @param array<string, mixed> $t */
-    public function import(string $locale, array $t): void
+    /** true: يُكتب الناقص وحده، والترجمة الموجودة (ولو محرَّرة من اللوحة) لا تُمسّ */
+    private bool $onlyMissing = false;
+
+    /** @var array{written: int, skipped: int} */
+    private array $counts = ['written' => 0, 'skipped' => 0];
+
+    /**
+     * @param  array<string, mixed>  $t
+     * @return array{written: int, skipped: int}
+     */
+    public function import(string $locale, array $t, bool $onlyMissing = false): array
     {
         $this->locale = $locale;
+        $this->onlyMissing = $onlyMissing;
+        $this->counts = ['written' => 0, 'skipped' => 0];
         $s = SiteSetting::current();
+
+        $this->set($s, 'donate_label', $t['donors']['donateLabel'] ?? null);
+        $this->set($s, 'contact_address', $t['contact']['address'] ?? null);
 
         $this->set($s, 'unapproved_notice', $t['unapproved'] ?? null);
         $this->set($s, 'name', $t['org']['name'] ?? null);
@@ -71,6 +85,8 @@ final class TranslationImporter
         foreach ($t['reports'] ?? [] as $slug => $tr) {
             $this->report($reports->get($slug), $tr);
         }
+
+        return $this->counts;
     }
 
     /** @param array<string, mixed> $tr */
@@ -89,6 +105,7 @@ final class TranslationImporter
             $metric = $r->metrics->get($i);
             $this->set($metric, 'label', $m['label'] ?? null);
             $this->set($metric, 'unit', $m['unit'] ?? null);
+            $this->set($metric, 'prefix', $m['prefix'] ?? null);
         }
 
         $sections = $r->sections->keyBy(fn ($s) => $s->pillar->slug);
@@ -130,6 +147,13 @@ final class TranslationImporter
         if ($model === null || $value === null) {
             return;
         }
+        if ($this->onlyMissing && $model->translations()
+            ->where('field', $field)->where('locale', $this->locale)->exists()) {
+            $this->counts['skipped']++;
+
+            return;
+        }
+        $this->counts['written']++;
         $model->translations()->updateOrCreate(
             ['field' => $field, 'locale' => $this->locale],
             ['value' => $value, 'status' => TranslationStatus::Machine],

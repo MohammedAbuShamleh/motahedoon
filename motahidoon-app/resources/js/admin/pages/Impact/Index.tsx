@@ -51,8 +51,8 @@ function ItemTranslation({ fields, value, onChange, errors }: {
   );
 }
 
-const METRIC_FIELDS = [{ key: "label", label: "وصف الرقم" }, { key: "unit", label: "الوحدة" }];
-const newMetric = (): Metric => ({ ...newFigure(), translations: emptyTranslations(["label", "unit"]) });
+const METRIC_FIELDS = [{ key: "prefix", label: "ما قبل الرقم (أكثر من، نحو…)" }, { key: "label", label: "وصف الرقم" }, { key: "unit", label: "الوحدة" }];
+const newMetric = (): Metric => ({ ...newFigure(), translations: emptyTranslations(["label", "unit", "prefix"]) });
 const newHighlight = (): Line => ({ term: "", body: "", translations: emptyTranslations(["body"]) });
 const newReading = (): Line => ({ term: "", body: "", translations: emptyTranslations(["term", "body"]) });
 

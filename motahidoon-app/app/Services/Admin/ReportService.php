@@ -141,7 +141,7 @@ final class ReportService
                 'unit' => $m['unit'] ?? null,
                 'label' => $m['label'],
                 'accent' => (bool) ($m['accent'] ?? false),
-            ], $translate(['label', 'unit']));
+            ], $translate(['label', 'unit', 'prefix']));
             $this->syncLines($report, [
                 ReportLineGroup::Highlight->value => $data['highlight'] ?? [],
                 ReportLineGroup::Reading->value => $data['reading'] ?? [],

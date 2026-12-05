@@ -1,0 +1,154 @@
+{
+  "donors": {
+    "donateLabel": "Support the next quarter"
+  },
+  "contact": {
+    "address": "Gaza – Palestine"
+  },
+  "reports": {
+    "harvest-2026": {
+      "intro": [
+        "Humanitarian and educational work is a noble, all-embracing mission whose bonds hold firm only when all its dimensions come together. The human being is a single whole built on a balance of needs: the body needs food, medicine and well-being; the soul is nourished by the light of the Qur'an; the mind flourishes through knowledge; and life is set right through sincere outreach and care for the needy and for orphans — all within one system of mutual solidarity for diverse institutional work inside the Gaza Strip, bringing together Islamic outreach and religious education, Qur'an teaching and character education, women's work, school education, relief response, medical and psychological care, and digital media. These efforts did not stop at carrying out scattered activities; they extended to building systems of follow-up and training, developing administrative and digital tools, broadening partnerships and deepening impact.",
+        "At the forefront of this picture stood the field and scholarly work of the Sufaraa Al-Dawah Team, complemented by Dar Al-Itqan's programmes in memorisation, mastery and Qur'anic education, and by Wahat Al-Usra's care for families and children and its work with women. On the humanitarian track, Saed Society for Human Development carried out wide-ranging relief and development interventions, while Al-Hamd Medical Centre continued to provide specialist and community services, and the Media Office documented a large share of this giving and carried it to a wide digital audience."
+      ],
+      "metrics": [
+        { "prefix": "More than" },
+        { "prefix": "More than" },
+        { "prefix": "Over" },
+        {},
+        { "prefix": "More than" }
+      ],
+      "sections": {
+        "dawah": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Sufaraa Al-Dawah Team",
+                "figures": [
+                  { "prefix": "More than", "label": "preaching lessons" },
+                  { "prefix": "More than", "label": "outreach sermons" },
+                  { "prefix": "More than", "label": "outreach tours" },
+                  { "label": "outreach visits" },
+                  { "label": "permanent central study circles" }
+                ],
+                "note": {
+                  "text": "<p>Outreach and scholarly work led the achievements, combining direct contact with people, the organisation of programmes and events, the training of preachers and students of knowledge, and the consolidation of academic tracks — all backed by administrative and media follow-up. The figures reflect the scale of outreach activity and the breadth of its variety: from the lesson and the sermon to the tour and the visit, and from forums and outreach weeks to study circles and specialised training.</p>"
+                }
+              },
+              {
+                "title": "Basaer Institute for Islamic Sciences",
+                "figures": [
+                  { "label": "male and female students (592 female and 368 male)" },
+                  { "label": "graduates awarded a diploma" },
+                  { "prefix": "More than", "label": "video and audio lectures and study materials" },
+                  { "label": "of students hold academic qualifications" }
+                ],
+                "note": {
+                  "term": "Advanced academic teaching that overcomes obstacles",
+                  "text": "<p>The institute successfully ran and upgraded its comprehensive Moodle learning platform and its specialised discussion groups, completing the second semester in full through a modern, interactive teaching approach that defied the conditions of disruption and displacement.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "quran": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Dar Al-Itqan for Teaching the Qur'an",
+                "figures": [
+                  { "label": "male and female students — 2,700 female and 2,286 male — across all governorates of the Strip" },
+                  { "prefix": "More than", "label": "Qur'an centres and memorisers' diwans" },
+                  { "prefix": "More than", "label": "male and female staff" },
+                  { "label": "men and women who completed memorising the Holy Qur'an" },
+                  { "prefix": "More than", "label": "juz' revised to mastery" }
+                ],
+                "note": {
+                  "text": "<p>Dar Al-Itqan offered a large-scale model of Qur'anic education that brings together memorisation, revision and testing, professional training for male and female teachers, educational programmes, supervision of centres, community partnerships and media.</p>"
+                }
+              },
+              {
+                "title": "Education through the Qur'an",
+                "figures": [
+                  { "label": "character-building talks" },
+                  { "label": "study lessons" },
+                  { "label": "educational competitions" },
+                  { "label": "outstanding talents" }
+                ],
+                "note": {
+                  "text": "<p>The Education through the Qur'an department works to build a well-rounded Qur'anic character that takes the Qur'an as a way of life and faith as the foundation of conduct and work. It instils creed, values and manners through structured educational and academic programmes that combine teaching, spiritual refinement, training and practice. It also discovers and nurtures Qur'anic talent, preparing the exemplary memoriser, the accomplished imam, the influential teacher and the aware preacher — so that the Qur'an is present in their knowledge, their character and their impact on society.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "family": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Wahat Al-Usra Society",
+                "figures": [
+                  { "prefix": "More than", "label": "women and children in psychological relief programmes" },
+                  { "prefix": "More than", "label": "Qur'an recitation circles" },
+                  { "prefix": "More than", "label": "outreach lessons for women" },
+                  { "label": "sponsored women preachers" }
+                ],
+                "note": {
+                  "text": "<p>The data show work divided between central groundwork and implementation in the governorates, with attention to educational, academic and outreach tracks, care for women preachers, educational messages, social activities and online work. The importance of this area lies in reaching women and girls with programmes that combine awareness-building, the strengthening of values, training and a lasting connection to learning.</p>"
+                }
+              },
+              {
+                "title": "Comprehensive Orphan Care",
+                "figures": [
+                  { "label": "orphans targeted in the project's first phase" },
+                  { "label": "levels in the newly developed academic and educational curriculum" },
+                  { "prefix": "From", "value": "4 to 10", "label": "years of integrated care and follow-up for each orphan" },
+                  { "prefix": "Between", "value": "6 and 12", "label": "years of age on enrolment" }
+                ],
+                "note": {
+                  "text": "<p>The Comprehensive Orphan Care project was launched as a joint effort of Dar Al-Itqan, Wahat Al-Usra and Saed societies. It offers an integrated model that combines educational and academic care for orphans with psychological and social support for their families, guided by the Prophet's example in caring for the orphan.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "relief": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Saed Society for Human Development",
+                "figures": [
+                  { "prefix": "More than", "label": "beneficiary instances" },
+                  { "prefix": "More than", "label": "relief, social and seasonal projects" },
+                  { "prefix": "More than", "label": "beneficiary instances in the relief sector" },
+                  { "label": "beneficiaries under permanent sponsorship" },
+                  { "label": "beneficiary instances in the health sector" },
+                  { "prefix": "More than", "label": "beneficiary instances from seasonal projects" },
+                  { "prefix": "More than", "label": "orphans and families in need who received a one-time sponsorship, within more than 600 cash-sponsorship and integrated-care projects" }
+                ],
+                "note": {
+                  "text": "<p>The interventions spanned emergency relief, orphan sponsorship and social care, and the health sector.</p>"
+                }
+              }
+            ]
+          }
+        },
+        "health": {
+          "detail": {
+            "blocks": [
+              {
+                "title": "Al-Hamd Medical Centre",
+                "figures": [
+                  { "prefix": "About", "label": "medical visits and services across 12 clinics and departments" },
+                  { "label": "medical services under the “Judhour” (Roots) project" },
+                  { "label": "services for patients in financial hardship" },
+                  { "label": "services for sponsored orphans" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -32,7 +32,7 @@ final class LocalizeContent
         $s = $site;                       // PHP ينسخ المصفوفات بالقيمة
         $ui = fn (string $k): string => $t['ui'][$k] ?? $k;
 
-        foreach (['org', 'identity'] as $key) {
+        foreach (['org', 'identity', 'donors', 'contact'] as $key) {
             if (! empty($t[$key])) {
                 $s[$key] = array_merge($s[$key], $t[$key]);
             }
@@ -75,6 +75,8 @@ final class LocalizeContent
                       'opportunities', 'closing', 'highlights', 'notice'] as $k) {
                 $r[$k] = null;
             }
+            // المقدّمة كذلك: مترجَمةً أو لا شيء — لا فقرات عربية في رأس صفحة أجنبية
+            $r['intro'] = [];
 
             if (! $tr) {
                 $r['untranslated'] = true;
@@ -175,7 +177,8 @@ final class LocalizeContent
      *
      * المطابقة تامّة: العدد نفسه في كلّ قائمة، وكلّ حقل نصّي موجود في
      * العربية موجود مترجَماً. الأرقام (value) والترقيم والأعلام والصور
-     * تُؤخذ من العربية دائماً — الترجمة لا تحمل رقماً يُعرض.
+     * تُؤخذ من العربية دائماً — الترجمة لا تحمل رقماً يُعرض. الاستثناء الوحيد
+     * قيمة فيها كلمة عربية («4 إلى 10»): تُترجَم كلمتها وأرقامها مطابقة حرفاً.
      *
      * @param  array<string, mixed>       $sec  القسم العربي
      * @param  array<string, mixed>|null  $td   التفصيل المترجَم
@@ -241,6 +244,17 @@ final class LocalizeContent
                         if (! is_array($tf) || ! $text($f, $tf, $k, $f)) {
                             return null;
                         }
+                    }
+                    // قيمة فيها كلمات عربية («4 إلى 10»، «6 و 12»): تُقبل مترجَمةً
+                    // بشرط أن تحمل الأرقام نفسها بترتيبها — الرقم حرفيّ، والكلمة وحدها تُترجَم
+                    if (is_string($f['value'] ?? null) && preg_match('/\p{Arabic}/u', $f['value'])) {
+                        $tv = $tf['value'] ?? null;
+                        $digits = fn (string $v): string => (string) preg_replace('/\D/u', '', $v);
+                        if (! is_string($tv) || preg_match('/\p{Arabic}/u', $tv)
+                            || $digits($tv) !== $digits($f['value'])) {
+                            return null;
+                        }
+                        $f['value'] = $tv;
                     }
                     $b['figures'][$fi] = $f;
                 }

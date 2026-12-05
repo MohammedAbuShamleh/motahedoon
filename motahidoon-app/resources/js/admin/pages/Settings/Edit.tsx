@@ -159,6 +159,8 @@ export default function Edit({ settings: s }: { settings: Settings }) {
               { key: "short_name", label: "الاسم المختصر" },
               { key: "tagline", label: "العبارة التعريفية" },
               { key: "media_office", label: "اسم المكتب الإعلامي" },
+              { key: "donate_label", label: "نصّ زرّ الدعم" },
+              { key: "contact_address", label: "العنوان" },
               { key: "vision", label: "الرؤية", multiline: true },
               { key: "mission", label: "الرسالة", multiline: true },
               { key: "unapproved_notice", label: "تنويه «ترجمة غير معتمدة»", multiline: true },
