@@ -121,13 +121,16 @@ export function Blocks({ blocks }: { blocks: FigureBlock[] }) {
           <div className="figs figs--dense">
             {b.figures.map((f, k) => <FigureCell m={f} key={k} />)}
           </div>
+          {/* عنوان الملاحظة اختياري: بلا عنوان لا تُرسم نقطتان يتيمتان قبل النص */}
           {b.note && (isHtml(b.note.text) ? (
             <div className="block__note">
-              <b>{b.note.term}:</b> <RichText value={b.note.text} nums />
+              {b.note.term ? <><b>{b.note.term}:</b>{" "}</> : null}
+              <RichText value={b.note.text} nums />
             </div>
           ) : (
             <p className="block__note">
-              <b>{b.note.term}:</b> <Nums text={b.note.text} />
+              {b.note.term ? <><b>{b.note.term}:</b>{" "}</> : null}
+              <Nums text={b.note.text} />
             </p>
           ))}
         </div>
