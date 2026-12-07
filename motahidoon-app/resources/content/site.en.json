@@ -157,7 +157,10 @@
     "اقرأ المزيد": "Read more",
     "أخبار ذات صلة": "Related news",
     "العودة إلى الأخبار": "Back to news",
-    "مميز": "Featured"
+    "مميز": "Featured",
+    "مشاركة الخبر": "Share article",
+    "نسخ الرابط": "Copy link",
+    "تم النسخ": "Copied"
   },
   "org": {
     "name": "Motahedoon for Gaza Coalition",

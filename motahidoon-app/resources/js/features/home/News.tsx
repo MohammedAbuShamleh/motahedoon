@@ -2,8 +2,6 @@ import { Link } from "@inertiajs/react";
 import { useLocalized, useSite, useU } from "@/lib/site";
 import type { NewsItem } from "@/types";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 function formatNewsDate(iso: string | null, locale: string): string | null {
   if (!iso) return null;
   const d = new Date(`${iso}T00:00:00`);
@@ -29,76 +27,66 @@ export function HomeNews({ items }: { items: NewsItem[] }) {
             <p className="hnews__k">{U("من الميدان")}</p>
             <h2 className="h-sec">{U("الأخبار")}</h2>
           </div>
-          <div className="hnews__side">
-            <Link className="btn btn--ghost hnews__all" href={localize("/news")}>
-              {U("الأخبار")}
-            </Link>
-          </div>
+          <Link className="btn btn--ghost hnews__all" href={localize("/news")}>
+            {U("الأخبار")}
+          </Link>
         </header>
 
-        <div className={rest.length > 0 ? "hnews__body" : "hnews__body hnews__body--solo"}>
-          <article className="hnews__lead">
-            <Link className="hnews__frame" href={localize(`/news/${lead.slug}`)}>
-              <span className="hnews__media">
-                {lead.cover ? (
-                  <img src={lead.cover} alt={lead.title} loading="lazy" decoding="async" />
-                ) : (
-                  <span className="hnews__placeholder" aria-hidden="true" />
-                )}
-              </span>
+        <article className="hnews__lead">
+          <div className="hnews__lead-body">
+            <p className="hnews__meta">
+              {lead.featured && <span className="hnews__feat">{U("مميز")}</span>}
+              {lead.pillar && <span className="hnews__tag">{lead.pillar.short}</span>}
+              {lead.date && <time dateTime={lead.date}>{formatNewsDate(lead.date, locale)}</time>}
+            </p>
+            <h3 className="hnews__t">
+              <Link href={localize(`/news/${lead.slug}`)}>{lead.title}</Link>
+            </h3>
+            {lead.summary && <p className="hnews__d">{lead.summary}</p>}
+            <Link className="hnews__more" href={localize(`/news/${lead.slug}`)}>
+              {U("اقرأ المزيد")}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
             </Link>
+          </div>
 
-            <div className="hnews__plate">
-              <span className="hnews__no" aria-hidden="true" dir="ltr">{pad(1)}</span>
-              <div className="hnews__cap">
-                <p className="hnews__meta">
-                  {lead.featured && <span className="hnews__feat">{U("مميز")}</span>}
-                  {lead.pillar && <span className="hnews__tag">{lead.pillar.short}</span>}
-                  {lead.date && (
-                    <time dateTime={lead.date}>{formatNewsDate(lead.date, locale)}</time>
+          <Link className="hnews__lead-media" href={localize(`/news/${lead.slug}`)}>
+            {lead.cover ? (
+              <img src={lead.cover} alt={lead.title} loading="lazy" decoding="async" />
+            ) : (
+              <span className="hnews__placeholder" aria-hidden="true" />
+            )}
+          </Link>
+        </article>
+
+        {rest.length > 0 && (
+          <div className={rest.length === 1 ? "hnews__cols hnews__cols--single" : "hnews__cols"}>
+            {rest.map((item) => (
+              <article key={item.id} className="hnews__col">
+                <Link className="hnews__col-media" href={localize(`/news/${item.slug}`)}>
+                  {item.cover ? (
+                    <img src={item.cover} alt={item.title} loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="hnews__placeholder" aria-hidden="true" />
                   )}
-                </p>
-                <h3 className="hnews__t">
-                  <Link href={localize(`/news/${lead.slug}`)}>{lead.title}</Link>
-                </h3>
-                {lead.summary && <p className="hnews__d">{lead.summary}</p>}
-                <Link className="hnews__more" href={localize(`/news/${lead.slug}`)}>
-                  {U("اقرأ المزيد")}
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
                 </Link>
-              </div>
-            </div>
-          </article>
-
-          {rest.length > 0 && (
-            <div className="hnews__aside">
-              <ol className="hnews__list">
-                {rest.map((item, i) => (
-                  <li key={item.id}>
-                    <Link className="hnews__row" href={localize(`/news/${item.slug}`)}>
-                      <span className="hnews__rno" aria-hidden="true" dir="ltr">{pad(i + 2)}</span>
-                      <span className="hnews__thumb">
-                        {item.cover ? (
-                          <img src={item.cover} alt="" loading="lazy" decoding="async" />
-                        ) : (
-                          <span className="hnews__placeholder" aria-hidden="true" />
-                        )}
-                      </span>
-                      <span className="hnews__rtext">
-                        <span className="hnews__rmeta">
-                          {item.pillar && <span className="hnews__rtag">{item.pillar.short}</span>}
-                          {item.date && <time dateTime={item.date}>{formatNewsDate(item.date, locale)}</time>}
-                        </span>
-                        <strong className="hnews__rt">{item.title}</strong>
-                        {item.summary && <span className="hnews__rs">{item.summary}</span>}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
+                <div className="hnews__col-body">
+                  <p className="hnews__meta">
+                    {item.pillar && <span className="hnews__tag">{item.pillar.short}</span>}
+                    {item.date && <time dateTime={item.date}>{formatNewsDate(item.date, locale)}</time>}
+                  </p>
+                  <h3 className="hnews__ct">
+                    <Link href={localize(`/news/${item.slug}`)}>{item.title}</Link>
+                  </h3>
+                  {item.summary && <p className="hnews__cs">{item.summary}</p>}
+                  <Link className="hnews__more" href={localize(`/news/${item.slug}`)}>
+                    {U("اقرأ المزيد")}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

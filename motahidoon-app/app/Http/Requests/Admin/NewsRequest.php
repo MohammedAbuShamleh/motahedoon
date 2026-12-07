@@ -13,6 +13,19 @@ final class NewsRequest extends AdminRequest
         return ['body', 'translations.*.body'];
     }
 
+    protected function prepareForValidation(): void
+    {
+        parent::prepareForValidation();
+
+        $slug = $this->input('slug');
+        if (is_string($slug)) {
+            $slug = mb_strtolower(trim($slug));
+            $slug = preg_replace('/\s+/u', '-', $slug) ?? $slug;
+            $slug = preg_replace('/-+/u', '-', $slug) ?? $slug;
+            $this->merge(['slug' => trim($slug, '-')]);
+        }
+    }
+
     public function rules(): array
     {
         $id = $this->route('news')?->id;
@@ -22,7 +35,7 @@ final class NewsRequest extends AdminRequest
                 'required',
                 'string',
                 'max:120',
-                'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
+                'regex:/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u',
                 Rule::unique('news', 'slug')->ignore($id),
             ],
             'title' => ['required', 'string', 'max:255'],

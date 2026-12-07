@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Head, Link } from "@inertiajs/react";
 import { useMemo, useState } from "react";
 import { Layout } from "@/app/Layout";
 import { useLocalized, useSite, useU } from "@/lib/site";
@@ -34,6 +34,7 @@ export default function News({
 
   return (
     <Layout active="news">
+      <Head title={U("الأخبار")} />
       <section className="band news-page">
         <div className="news-page__in">
           <Link className="pa-back" href={localize("/")}>

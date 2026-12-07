@@ -100,11 +100,19 @@ export default function Form({
             />
             <TextField
               label="المعرّف في الرابط"
-              dir="ltr"
               value={data.slug}
-              onChange={(v) => setData("slug", v.toLowerCase().replace(/[^a-z0-9-]/g, "-"))}
+              onChange={(v) =>
+                setData(
+                  "slug",
+                  v
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")
+                    .replace(/[^\p{L}\p{N}-]+/gu, "")
+                    .replace(/-+/g, "-"),
+                )
+              }
               error={e.slug}
-              hint="حروف إنجليزية صغيرة وأرقام وشرطات، مثل gaza-winter-campaign-2026"
+              hint="يقبل العربية والإنجليزية والأرقام، وتُستبدل المسافات بشرطات (-)"
             />
             <TextField
               label="تاريخ النشر"

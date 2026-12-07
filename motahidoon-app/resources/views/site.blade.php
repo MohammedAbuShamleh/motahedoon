@@ -17,18 +17,28 @@
   <meta name="theme-color" content="#0C7B3F">
   <link rel="icon" href="{{ asset('assets/img/logos/mutahidoon-mark.png') }}">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ $meta['type'] ?? 'website' }}">
   <meta property="og:title" content="{{ $meta['title'] }}">
   <meta property="og:description" content="{{ $meta['description'] }}">
   <meta property="og:image" content="{{ asset($meta['image']) }}">
   <meta property="og:url" content="{{ url()->current() }}">
   <meta property="og:locale" content="{{ $meta['ogLocale'] }}">
+  @if (!empty($meta['publishedAt']))
+    <meta property="article:published_time" content="{{ $meta['publishedAt'] }}">
+  @endif
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $meta['title'] }}">
+  <meta name="twitter:description" content="{{ $meta['description'] }}">
+  <meta name="twitter:image" content="{{ asset($meta['image']) }}">
 
   @foreach ($meta['alternates'] as $code => $href)
     <link rel="alternate" hreflang="{{ $code }}" href="{{ $href }}">
   @endforeach
   <link rel="canonical" href="{{ $meta['canonical'] }}">
+
+  @if (!empty($meta['jsonLd']))
+    <script type="application/ld+json">{!! json_encode($meta['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+  @endif
 
 
   {{-- يحقن مقدّمة React Fast Refresh في وضع التطوير (npm run dev)؛

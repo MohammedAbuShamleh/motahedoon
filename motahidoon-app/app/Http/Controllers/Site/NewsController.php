@@ -31,9 +31,30 @@ final class NewsController extends Controller
         ]);
     }
 
-    public function show(string $slug, NewsFeed $feed, BuildMeta $meta): Response
+    public function show(string $slug, NewsFeed $feed, BuildMeta $meta, SiteContent $content): Response
     {
         $article = $feed->find($slug) ?? throw new NotFoundHttpException();
+        $org = $content->get('org');
+        $description = $article['summary']
+            ?? mb_strimwidth(trim(strip_tags((string) ($article['body'] ?? ''))), 0, 180, '…');
+
+        $jsonLd = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'NewsArticle',
+            'headline' => $article['title'],
+            'description' => $description ?: null,
+            'image' => $article['cover'] ? [asset(ltrim($article['cover'], '/'))] : null,
+            'datePublished' => $article['date'] ?? null,
+            'mainEntityOfPage' => url()->current(),
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => $org['name'],
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => asset($org['logoFull']),
+                ],
+            ],
+        ]);
 
         return Inertia::render('NewsArticle', [
             'article' => $article,
@@ -42,7 +63,11 @@ final class NewsController extends Controller
                 $feed->related($slug, $article['pillar']['slug'] ?? null, 3),
             ),
         ])->withViewData([
-            'meta' => $meta($article['title'], $article['summary'] ?? null, $article['cover'] ?? null),
+            'meta' => $meta($article['title'], $description ?: null, $article['cover'] ?? null, [
+                'type' => 'article',
+                'publishedAt' => $article['date'] ?? null,
+                'jsonLd' => $jsonLd,
+            ]),
         ]);
     }
 }
