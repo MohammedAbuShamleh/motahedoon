@@ -29,6 +29,7 @@ const NAV: { title: string; items: NavItem[] }[] = [
       { href: "/admin/contact-messages", label: "رسائل التواصل", icon: "mail", roles: ["admin", "editor"] },
       { href: "/admin/social-links", label: "روابط التواصل الاجتماعي", icon: "share", roles: ["admin", "editor"] },
       { href: "/admin/video-albums", label: "مكتبة الفيديو", icon: "video", roles: ["admin", "editor"], also: ["/admin/videos"] },
+      { href: "/admin/news", label: "الأخبار", icon: "news", roles: ["admin", "editor"] },
     ],
   },
   {

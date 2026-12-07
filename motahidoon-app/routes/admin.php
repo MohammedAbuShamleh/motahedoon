@@ -65,6 +65,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::get('video-albums/guide', [Admin\VideoAlbumController::class, 'guide'])->name('video-albums.guide');
         Route::resource('video-albums', Admin\VideoAlbumController::class)->except('show')
             ->parameters(['video-albums' => 'album']);
+        Route::resource('news', Admin\NewsController::class)->except('show');
         Route::get('video-albums/{album}/videos/create', [Admin\VideoController::class, 'create'])->name('videos.create');
         Route::post('video-albums/{album}/videos', [Admin\VideoController::class, 'store'])->name('videos.store');
         Route::get('videos/{video}/edit', [Admin\VideoController::class, 'edit'])->name('videos.edit');

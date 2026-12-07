@@ -16,8 +16,13 @@ final class ContentCache
 {
     private const PREFIX = 'content.';
 
-    /* videos.*: مكتبة الفيديو بكلّ لغة (VideoLibrary) — تُبطَل مع الشجرة */
-    private const KEYS = ['base', 'overlay.en', 'overlay.tr', 'videos.ar', 'videos.en', 'videos.tr', 'social'];
+    /* videos.* و news.*: مكتبة الفيديو والأخبار بكلّ لغة — تُبطَل مع الشجرة */
+    private const KEYS = [
+        'base', 'overlay.en', 'overlay.tr',
+        'videos.ar', 'videos.en', 'videos.tr',
+        'news.ar', 'news.en', 'news.tr',
+        'social',
+    ];
 
     private bool $paused = false;
 

@@ -4,6 +4,7 @@ use App\Contracts\ContentSource;
 use App\Http\Controllers\Site\AboutController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PillarController;
 use App\Http\Controllers\Site\QrController;
 use App\Http\Controllers\Site\ReportController;
@@ -25,6 +26,8 @@ Route::get('/p/{slug}', PillarController::class)->name('pillar');
 Route::get('/reports', ReportController::class)->name('reports');
 Route::get('/reports/{slug}', ReportController::class)->name('report');
 Route::get('/videos', [VideoController::class, 'index'])->name('videos');
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news/{slug}', [NewsController::class, 'show'])->name('news.show');
 // نموذج «تواصل معنا»: خمس رسائل في الدقيقة من العنوان الواحد على الأكثر
 // عدّاد الزيارات (navigator.sendBeacon) — معفى من CSRF في bootstrap/app.php
 Route::post('/stats', [StatsController::class, 'track'])->middleware('throttle:120,1')->name('stats.track');

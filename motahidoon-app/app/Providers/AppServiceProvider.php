@@ -58,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
             'ui_string' => UiString::class,
             'video_album' => \App\Models\VideoAlbum::class,
             'video' => \App\Models\Video::class,
+            'news' => \App\Models\News::class,
             'user' => \App\Models\User::class,
         ]);
 

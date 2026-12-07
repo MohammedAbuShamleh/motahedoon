@@ -45,9 +45,20 @@ final class OverlayBuilder
             $out['unapproved'] = $notice;
         }
 
-        $out['ui'] = UiString::query()->ordered()->with($with)->get()
+        $jsonUi = [];
+        $jsonPath = resource_path("content/site.{$locale}.json");
+        if (is_file($jsonPath)) {
+            $decoded = json_decode((string) file_get_contents($jsonPath), true);
+            if (is_array($decoded['ui'] ?? null)) {
+                $jsonUi = $decoded['ui'];
+            }
+        }
+
+        $dbUi = UiString::query()->ordered()->with($with)->get()
             ->mapWithKeys(fn (UiString $u) => [$u->key => $u->translated('value', $locale)])
             ->filter(fn (?string $v) => $v !== null)->all();
+
+        $out['ui'] = array_merge($jsonUi, $dbUi);
 
         $this->put($out, 'org', $this->fields([
             'name' => $t('name'), 'shortName' => $t('short_name'), 'tagline' => $t('tagline'),

@@ -172,6 +172,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   partners: <path d="M3.5 4.5h7v7h-7zM13.5 4.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z" />,
   fields: <path d="M12 3l9 9-9 9-9-9zM12 8.5l3.5 3.5-3.5 3.5L8.5 12z" />,
   report: <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 17v-3M12 17v-6M15 17v-4" />,
+  news: <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM7.5 8.5h5v4h-5zM14.5 9h2.5M14.5 12h2.5M7.5 15.5h9.5" />,
   support: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
 };
 
@@ -222,6 +223,7 @@ export function SiteHeader({ active }: { active?: string }) {
     { id: "about", href: anchor(onHome, "about", home), label: U("من نحن") },
     { id: "partners", href: anchor(onHome, "partners", home), label: U("المؤسسات الشريكة") },
     { id: "fields", href: anchor(onHome, "fields", home), label: U("مجالات العمل") },
+    { id: "news", href: keep("/news"), label: U("الأخبار"), key: "news", inertia: true },
     { id: "report", href: keep("/reports"), label: U("الإنجازات"), key: "report", inertia: true },
     { id: "support", href: anchor(onHome, "support", home), label: U("الدعم والتواصل") },
   ];

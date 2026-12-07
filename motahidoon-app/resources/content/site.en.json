@@ -151,7 +151,13 @@
     "تقريراً منشوراً": "published reports",
     "مؤسسة شريكة": "partner organisation",
     "مؤسستان شريكتان": "partner organisations",
-    "مجالا عمل": "areas of work"
+    "مجالا عمل": "areas of work",
+    "الأخبار": "News",
+    "لا أخبار منشورة بعد": "No news published yet",
+    "اقرأ المزيد": "Read more",
+    "أخبار ذات صلة": "Related news",
+    "العودة إلى الأخبار": "Back to news",
+    "مميز": "Featured"
   },
   "org": {
     "name": "Motahedoon for Gaza Coalition",

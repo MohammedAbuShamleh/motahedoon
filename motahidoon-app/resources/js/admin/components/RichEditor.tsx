@@ -1,4 +1,4 @@
-import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
+import { EditorContent, NodeViewWrapper, ReactNodeViewRenderer, useEditor, useEditorState, type Editor, type NodeViewProps } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
 import { TextStyleKit } from "@tiptap/extension-text-style";
@@ -42,6 +42,153 @@ function xsrf(): string {
   const m = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
   return m ? decodeURIComponent(m[1]) : "";
 }
+
+async function uploadRichImage(file: File): Promise<string> {
+  const body = new FormData();
+  body.append("file", file);
+  const res = await fetch("/admin/rich-media", {
+    method: "POST",
+    body,
+    credentials: "same-origin",
+    headers: {
+      Accept: "application/json",
+      "X-XSRF-TOKEN": xsrf(),
+      "X-Requested-With": "XMLHttpRequest",
+    },
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  const { url } = (await res.json()) as { url: string };
+  return url;
+}
+
+/** تنظيف HTML الملصوق من Word والمواقع قبل تمريره إلى ProseMirror */
+function cleanPastedHtml(html: string): string {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script, style, meta, link, title, xml").forEach((el) => el.remove());
+  doc.querySelectorAll("*").forEach((el) => {
+    if (el.tagName === "IMG") {
+      const src = el.getAttribute("src") ?? "";
+      if (src.startsWith("data:") || src.startsWith("file:")) {
+        el.remove();
+        return;
+      }
+    }
+    el.removeAttribute("class");
+    el.removeAttribute("id");
+    const style = el.getAttribute("style");
+    if (style) {
+      // إبقاء المحاذاة وعرض الجداول والصور فقط عند اللصق، وإسقاط ألوان وخلفيات المواقع
+      const kept = style
+        .split(";")
+        .map((s) => s.trim())
+        .filter((s) => /^(text-align|width)\s*:/i.test(s))
+        .join("; ");
+      if (kept) el.setAttribute("style", kept);
+      else el.removeAttribute("style");
+    }
+  });
+  return doc.body.innerHTML;
+}
+
+function ImageNodeView({ node, updateAttributes, selected }: NodeViewProps) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const styleStr = (node.attrs.style as string | null) ?? "";
+  const widthMatch = /width:\s*([^;]+)/i.exec(styleStr);
+  const widthVal = widthMatch?.[1]?.trim() ?? (node.attrs.width ? `${node.attrs.width}px` : undefined);
+
+  const startResize = (e: React.PointerEvent, dir: 1 | -1) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const img = imgRef.current;
+    if (!img) return;
+    const startX = e.clientX;
+    const startW = img.getBoundingClientRect().width;
+    const maxW = img.closest(".ProseMirror")?.getBoundingClientRect().width ?? 900;
+
+    const onMove = (ev: PointerEvent) => {
+      const next = Math.max(80, Math.min(maxW, Math.round(startW + (ev.clientX - startX) * dir)));
+      updateAttributes({ width: next, style: `width: ${next}px` });
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
+
+  const setPercent = (pct: number | null) => {
+    updateAttributes(
+      pct === null
+        ? { width: null, style: null }
+        : { width: null, style: `width: ${pct}%` },
+    );
+  };
+
+  return (
+    <NodeViewWrapper className="rte-img-wrap" data-selected={selected ? "true" : undefined}>
+      <span className="rte-img-box" style={widthVal ? { width: widthVal } : undefined}>
+        <img
+          ref={imgRef}
+          src={node.attrs.src as string}
+          alt={(node.attrs.alt as string) ?? ""}
+          style={widthVal ? { width: "100%" } : undefined}
+          draggable={false}
+        />
+        {selected && (
+          <>
+            <span className="rte-img-bar" contentEditable={false}>
+              {[25, 50, 75].map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => setPercent(p)}
+                >
+                  {p}%
+                </button>
+              ))}
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setPercent(null)}
+              >
+                100%
+              </button>
+            </span>
+            <span
+              className="rte-img-handle rte-img-handle--e"
+              contentEditable={false}
+              onPointerDown={(e) => startResize(e, 1)}
+            />
+            <span
+              className="rte-img-handle rte-img-handle--w"
+              contentEditable={false}
+              onPointerDown={(e) => startResize(e, -1)}
+            />
+          </>
+        )}
+      </span>
+    </NodeViewWrapper>
+  );
+}
+
+const ResizableImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      width: { default: null },
+      style: {
+        default: null,
+        parseHTML: (el) => el.getAttribute("style"),
+        renderHTML: (attrs) => (attrs.style ? { style: attrs.style } : {}),
+      },
+    };
+  },
+  addNodeView() {
+    return ReactNodeViewRenderer(ImageNodeView);
+  },
+});
 
 /**
  * محرّر نصّ منسَّق بأدوات Word: العناوين والخطوط والأحجام والألوان والمحاذاة
@@ -108,12 +255,32 @@ function LiveEditor({ value, onChange, dir, compact, placeholder, invalid, autof
       Subscript,
       Superscript,
       TableKit.configure({ table: { resizable: true } }),
-      Image.configure({ inline: false }),
+      ResizableImage.configure({ inline: false }),
       Placeholder.configure({ placeholder: placeholder ?? "اكتب هنا…" }),
     ],
     content: toEditorHtml(value),
     autofocus: autofocus ? "end" : false,
-    editorProps: { attributes: { dir, class: `rte__content ${compact ? "min-h-20" : "min-h-40"}` } },
+    editorProps: {
+      attributes: { dir, class: `rte__content ${compact ? "min-h-20" : "min-h-40"}` },
+      transformPastedHTML: cleanPastedHtml,
+      handlePaste: (_view, event) => {
+        const items = [...(event.clipboardData?.items ?? [])];
+        const imgItem = items.find((item) => item.kind === "file" && item.type.startsWith("image/"));
+        const file = imgItem?.getAsFile() ?? event.clipboardData?.files?.[0];
+        if (file && file.type.startsWith("image/")) {
+          event.preventDefault();
+          void uploadRichImage(file)
+            .then((url) => {
+              editor?.chain().focus().setImage({ src: url, alt: "" }).run();
+            })
+            .catch(() => {
+              window.alert("تعذّر رفع الصورة الملصوقة. تأكّد أنها JPG أو PNG أو WebP وأقلّ من 8MB.");
+            });
+          return true;
+        }
+        return false;
+      },
+    },
     onUpdate: ({ editor: ed }) => {
       const html = ed.isEmpty ? "" : ed.getHTML();
       emitted.current = html;
@@ -176,14 +343,7 @@ function Toolbar({ editor }: { editor: Editor }) {
   const upload = async (file: File) => {
     setUploading(true);
     try {
-      const body = new FormData();
-      body.append("file", file);
-      const res = await fetch("/admin/rich-media", {
-        method: "POST", body, credentials: "same-origin",
-        headers: { Accept: "application/json", "X-XSRF-TOKEN": xsrf(), "X-Requested-With": "XMLHttpRequest" },
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      const { url } = (await res.json()) as { url: string };
+      const url = await uploadRichImage(file);
       const alt = window.prompt("وصف الصورة (بلا اسم مكان أو حيّ)", "") ?? "";
       c().setImage({ src: url, alt }).run();
     } catch {

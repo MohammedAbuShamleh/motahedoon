@@ -151,7 +151,13 @@
     "تقريراً منشوراً": "yayımlanmış rapor",
     "مؤسسة شريكة": "ortak kuruluş",
     "مؤسستان شريكتان": "ortak kuruluş",
-    "مجالا عمل": "çalışma alanı"
+    "مجالا عمل": "çalışma alanı",
+    "الأخبار": "Haberler",
+    "لا أخبار منشورة بعد": "Henüz yayımlanmış haber yok",
+    "اقرأ المزيد": "Devamını oku",
+    "أخبار ذات صلة": "İlgili haberler",
+    "العودة إلى الأخبار": "Haberlere dön",
+    "مميز": "Öne çıkan"
   },
   "org": {
     "name": "Gazze İçin Motahedoon Koalisyonu",

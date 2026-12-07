@@ -196,3 +196,25 @@ export interface VideoAlbumCard {
 export interface VideoAlbumFull extends VideoAlbumCard {
   videos: VideoItem[];
 }
+
+/* ---------- الأخبار (NewsFeed في الخادم) ---------- */
+
+export interface NewsPillar {
+  slug: string;
+  short: string;
+}
+
+export interface NewsItem {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string | null;
+  cover: string | null;
+  date: string | null;
+  featured: boolean;
+  pillar: NewsPillar | null;
+}
+
+export interface NewsArticle extends NewsItem {
+  body: string | null;
+}
