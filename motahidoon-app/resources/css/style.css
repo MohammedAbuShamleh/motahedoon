@@ -4884,7 +4884,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   width: min(100% - var(--edge) * 2, 74rem);
   margin-inline: auto;
 }
-.news-article__in { max-width: 58rem; }
+/* المقال بعرض صفحة الأخبار نفسها (74rem) — كان 58rem فبدا ضيّقاً على الشاشات الواسعة */
+.news-article__in { max-width: 74rem; }
 
 .news-page__head {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
