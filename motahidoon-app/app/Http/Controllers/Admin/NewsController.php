@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\NewsRequest;
 use App\Http\Resources\Admin\MediaResource;
 use App\Http\Resources\Admin\Translations;
 use App\Models\News;
+use App\Models\NewsImage;
 use App\Models\Pillar;
 use App\Services\Admin\NewsService;
 use Illuminate\Http\RedirectResponse;
@@ -27,6 +28,7 @@ final class NewsController extends Controller
             'is_published' => $n->is_published,
             'pillar' => $n->pillar ? ['id' => $n->pillar->id, 'short' => $n->pillar->short] : null,
             'cover' => MediaResource::brief($n->cover),
+            'images_count' => $n->images->count(),
             'locales' => [
                 'en' => filled($n->translated('title', 'en')),
                 'tr' => filled($n->translated('title', 'tr')),
@@ -67,6 +69,11 @@ final class NewsController extends Controller
                 'is_featured' => $news->is_featured,
                 'is_published' => $news->is_published,
                 'cover' => MediaResource::brief($news->cover),
+                // معرض الصور — مشترك بين اللغات
+                'images' => $news->images->map(fn (NewsImage $i) => [
+                    'id' => $i->id,
+                    'url' => '/'.ltrim($i->media->path, '/'),
+                ])->values()->all(),
                 'translations' => Translations::of($news, NewsRequest::TRANSLATABLE),
             ],
             'pillars' => $this->pillars(),

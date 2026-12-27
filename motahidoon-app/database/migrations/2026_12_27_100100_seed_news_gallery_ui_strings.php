@@ -1,0 +1,54 @@
+<?php
+
+use App\Enums\TranslationStatus;
+use App\Models\Translation;
+use App\Models\UiString;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    /* عنوان معرض صور الخبر. نصوص العارض («عرض الصورة»، «إغلاق»، «الصورة
+       السابقة/التالية») موجودة من معرض التقارير فلا تُكرَّر هنا — وإلا حذفها down() */
+    private const STRINGS = [
+        'صور الخبر' => ['en' => 'Photos', 'tr' => 'Fotoğraflar'],
+    ];
+
+    public function up(): void
+    {
+        $pos = (int) UiString::query()->max('position');
+
+        foreach (self::STRINGS as $key => $locales) {
+            $ui = UiString::query()->firstOrCreate(
+                ['key' => $key],
+                ['position' => ++$pos],
+            );
+
+            foreach ($locales as $locale => $value) {
+                Translation::query()->firstOrCreate(
+                    [
+                        'translatable_type' => 'ui_string',
+                        'translatable_id' => $ui->id,
+                        'field' => 'value',
+                        'locale' => $locale,
+                    ],
+                    [
+                        'value' => $value,
+                        'status' => TranslationStatus::Approved,
+                    ],
+                );
+            }
+        }
+    }
+
+    public function down(): void
+    {
+        $ids = UiString::query()->whereIn('key', array_keys(self::STRINGS))->pluck('id');
+        if ($ids->isNotEmpty()) {
+            Translation::query()
+                ->where('translatable_type', 'ui_string')
+                ->whereIn('translatable_id', $ids)
+                ->delete();
+            UiString::query()->whereIn('id', $ids)->delete();
+        }
+    }
+};

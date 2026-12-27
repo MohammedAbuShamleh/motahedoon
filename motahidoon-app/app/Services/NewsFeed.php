@@ -36,7 +36,7 @@ final class NewsFeed
     {
         return collect($this->all())
             ->take($limit)
-            ->map(fn (array $item) => collect($item)->except('body')->all())
+            ->map(fn (array $item) => collect($item)->except(['body', 'images'])->all())
             ->values()
             ->all();
     }
@@ -64,6 +64,7 @@ final class NewsFeed
             ->latestFirst()
             ->with([
                 'cover',
+                'images.media',
                 'pillar.translations' => $tr,
                 'translations' => $tr,
             ])
@@ -99,6 +100,12 @@ final class NewsFeed
                 'summary' => $text($item, 'summary'),
                 'body' => $text($item, 'body'),
                 'cover' => $this->url($item->cover),
+                // المعرض واحد لكلّ اللغات: الصورة لا تُترجَم
+                'images' => $item->images->map(fn ($i) => [
+                    'url' => $this->url($i->media),
+                    'width' => $i->media?->width,
+                    'height' => $i->media?->height,
+                ])->filter(fn (array $i) => $i['url'] !== null)->values()->all(),
                 'date' => $item->published_at?->toDateString(),
                 'featured' => $item->is_featured,
                 'pillar' => $pillar,

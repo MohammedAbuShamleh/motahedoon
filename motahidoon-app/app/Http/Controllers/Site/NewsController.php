@@ -24,7 +24,7 @@ final class NewsController extends Controller
             ->all();
 
         return Inertia::render('News', [
-            'items' => array_map(fn (array $item) => collect($item)->except('body')->all(), $items),
+            'items' => array_map(fn (array $item) => collect($item)->except(['body', 'images'])->all(), $items),
             'pillars' => $pillars,
         ])->withViewData([
             'meta' => $meta($content->ui()['الأخبار'] ?? 'الأخبار'),
@@ -38,12 +38,18 @@ final class NewsController extends Controller
         $description = $article['summary']
             ?? mb_strimwidth(trim(strip_tags((string) ($article['body'] ?? ''))), 0, 180, '…');
 
+        // الغلاف ثم صور المعرض — روابط مطلقة لمحرّكات البحث
+        $images = array_map(
+            fn (string $u) => asset(ltrim($u, '/')),
+            array_values(array_filter([$article['cover'], ...array_column($article['images'], 'url')])),
+        );
+
         $jsonLd = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'NewsArticle',
             'headline' => $article['title'],
             'description' => $description ?: null,
-            'image' => $article['cover'] ? [asset(ltrim($article['cover'], '/'))] : null,
+            'image' => $images ?: null,
             'datePublished' => $article['date'] ?? null,
             'mainEntityOfPage' => url()->current(),
             'publisher' => [
@@ -59,7 +65,7 @@ final class NewsController extends Controller
         return Inertia::render('NewsArticle', [
             'article' => $article,
             'related' => array_map(
-                fn (array $item) => collect($item)->except('body')->all(),
+                fn (array $item) => collect($item)->except(['body', 'images'])->all(),
                 $feed->related($slug, $article['pillar']['slug'] ?? null, 3),
             ),
         ])->withViewData([

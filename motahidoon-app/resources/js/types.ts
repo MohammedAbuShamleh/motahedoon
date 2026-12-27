@@ -215,6 +215,14 @@ export interface NewsItem {
   pillar: NewsPillar | null;
 }
 
+export interface NewsImage {
+  url: string;
+  width: number | null;
+  height: number | null;
+}
+
 export interface NewsArticle extends NewsItem {
   body: string | null;
+  /** معرض الصور — واحد لكلّ اللغات */
+  images: NewsImage[];
 }

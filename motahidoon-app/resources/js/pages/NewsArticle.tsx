@@ -2,6 +2,7 @@ import { Head, Link } from "@inertiajs/react";
 import { useState, type CSSProperties } from "react";
 import { Layout } from "@/app/Layout";
 import { RichText } from "@/components/RichText";
+import { NewsGallery } from "@/features/news/Gallery";
 import { BRAND_COLORS, SocialIcon, type SocialPlatform } from "@/components/SocialIcon";
 import { useLocalized, useSite, useU } from "@/lib/site";
 import type { NewsArticle as NewsArticleType, NewsItem } from "@/types";
@@ -111,7 +112,14 @@ export default function NewsArticle({
             {U("العودة إلى الأخبار")}
           </Link>
 
-          <div className="news-article__sheet">
+          <div className={article.cover ? "news-article__sheet has-cover" : "news-article__sheet"}>
+            {/* الغلاف بنسبته وألوانه، بعرض الورقة كاملاً — لا قصّ إلى 16:9 */}
+            {article.cover && (
+              <figure className="news-article__cover">
+                <img src={article.cover} alt={article.title} decoding="async" fetchPriority="high" />
+              </figure>
+            )}
+
             <header className="news-article__head">
               <div className="news-meta">
                 {article.pillar && (
@@ -130,17 +138,13 @@ export default function NewsArticle({
               {article.summary && <p className="news-article__lead">{article.summary}</p>}
             </header>
 
-            {article.cover && (
-              <figure className="news-article__cover">
-                <img src={article.cover} alt={article.title} decoding="async" />
-              </figure>
-            )}
-
             {article.body && (
               <div className="news-article__content">
                 <RichText value={article.body} />
               </div>
             )}
+
+            <NewsGallery images={article.images} title={article.title} />
 
             <ShareBar title={article.title} />
           </div>

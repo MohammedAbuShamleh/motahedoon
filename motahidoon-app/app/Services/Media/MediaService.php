@@ -6,6 +6,8 @@ use App\Contracts\ImageProcessor;
 use App\Contracts\MediaStorage;
 use App\Models\FieldPhoto;
 use App\Models\Media;
+use App\Models\News;
+use App\Models\NewsImage;
 use App\Models\Partner;
 use App\Models\Pillar;
 use App\Models\Report;
@@ -112,6 +114,8 @@ final class MediaService
             || Pillar::query()->where('cover_media_id', $id)->exists()
             || FieldPhoto::query()->where('media_id', $id)->exists()
             || ReportGalleryItem::query()->where('media_id', $id)->exists()
+            || NewsImage::query()->where('media_id', $id)->exists()
+            || News::query()->where('cover_media_id', $id)->exists()
             || Report::query()->where(fn ($q) => $q->where('report_file_media_id', $id)
                 ->orWhere('appeal_photo_media_id', $id))->exists()
             || VideoAlbum::query()->where('cover_media_id', $id)->exists()

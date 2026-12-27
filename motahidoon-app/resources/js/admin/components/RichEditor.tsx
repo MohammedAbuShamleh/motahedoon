@@ -197,7 +197,7 @@ const ResizableImage = Image.extend({
  * lazy: يُعرض النصّ معاينةً ولا يُنشأ المحرّر حتى يُنقر — صفحة المجال قد
  * تحمل عشرات البنود، وعشرات المحرّرات دفعة واحدة تُثقل الصفحة.
  */
-export function RichEditor({ label, value, onChange, error, hint, dir = "rtl", compact = false, lazy = false, placeholder, className }: {
+export function RichEditor({ label, value, onChange, error, hint, dir = "rtl", compact = false, lazy = false, placeholder, className, images = true }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
@@ -208,13 +208,15 @@ export function RichEditor({ label, value, onChange, error, hint, dir = "rtl", c
   lazy?: boolean;
   placeholder?: string;
   className?: string;
+  /** false: لا إدراج صور في النصّ (زرّ ولصق) — للأخبار، صورها في معرض واحد لكلّ اللغات */
+  images?: boolean;
 }) {
   const [active, setActive] = useState(!lazy);
 
   return (
     <Field label={label} error={error} hint={hint} className={className} as="div">
       {active ? (
-        <LiveEditor value={value} onChange={onChange} dir={dir} compact={compact} placeholder={placeholder} invalid={!!error} autofocus={lazy} />
+        <LiveEditor value={value} onChange={onChange} dir={dir} compact={compact} placeholder={placeholder} invalid={!!error} autofocus={lazy} images={images} />
       ) : (
         <button
           type="button"
@@ -234,9 +236,9 @@ export function RichEditor({ label, value, onChange, error, hint, dir = "rtl", c
   );
 }
 
-function LiveEditor({ value, onChange, dir, compact, placeholder, invalid, autofocus }: {
+function LiveEditor({ value, onChange, dir, compact, placeholder, invalid, autofocus, images }: {
   value: string; onChange: (v: string) => void; dir: "rtl" | "ltr"; compact: boolean;
-  placeholder?: string; invalid: boolean; autofocus: boolean;
+  placeholder?: string; invalid: boolean; autofocus: boolean; images: boolean;
 }) {
   // آخر قيمة أخرجها المحرّر: ما يختلف عنها تغيّر من الخارج (حذف بند أو ترتيبه)
   const emitted = useRef(value);
@@ -269,6 +271,7 @@ function LiveEditor({ value, onChange, dir, compact, placeholder, invalid, autof
         const file = imgItem?.getAsFile() ?? event.clipboardData?.files?.[0];
         if (file && file.type.startsWith("image/")) {
           event.preventDefault();
+          if (!images) return true;   // الصور في المعرض لا في النصّ
           void uploadRichImage(file)
             .then((url) => {
               editor?.chain().focus().setImage({ src: url, alt: "" }).run();
@@ -298,13 +301,13 @@ function LiveEditor({ value, onChange, dir, compact, placeholder, invalid, autof
 
   return (
     <div className={`rte overflow-hidden rounded-lg border bg-paper ${invalid ? "border-red" : "border-rule focus-within:border-green"}`}>
-      <Toolbar editor={editor} />
+      <Toolbar editor={editor} images={images} />
       <EditorContent editor={editor} className="px-3 py-2" />
     </div>
   );
 }
 
-function Toolbar({ editor }: { editor: Editor }) {
+function Toolbar({ editor, images }: { editor: Editor; images: boolean }) {
   const s = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -404,9 +407,13 @@ function Toolbar({ editor }: { editor: Editor }) {
       </Group>
       <Group>
         <Btn label="رابط" on={s.link} onClick={link}>🔗</Btn>
-        <Btn label={uploading ? "جارٍ الرفع…" : "صورة"} disabled={uploading} onClick={() => fileRef.current?.click()}>🖼</Btn>
-        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden
-          onChange={(ev) => { const f = ev.target.files?.[0]; if (f) void upload(f); }} />
+        {images && (
+          <>
+            <Btn label={uploading ? "جارٍ الرفع…" : "صورة"} disabled={uploading} onClick={() => fileRef.current?.click()}>🖼</Btn>
+            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden
+              onChange={(ev) => { const f = ev.target.files?.[0]; if (f) void upload(f); }} />
+          </>
+        )}
         <Btn label="إدراج جدول" onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>⊞</Btn>
       </Group>
       {s.table && (

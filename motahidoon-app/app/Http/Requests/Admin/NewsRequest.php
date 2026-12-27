@@ -47,6 +47,13 @@ final class NewsRequest extends AdminRequest
             'is_published' => ['boolean'],
             'cover' => ['nullable', 'image', 'max:'.config('admin.image_max_kb', 8192)],
             'remove_cover' => ['boolean'],
+            // معرض الصور: مرّة واحدة لكلّ اللغات
+            'images' => ['nullable', 'array', 'max:30'],
+            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:'.config('admin.image_max_kb', 8192)],
+            'image_order' => ['nullable', 'array'],
+            'image_order.*' => ['integer'],
+            'remove_images' => ['nullable', 'array'],
+            'remove_images.*' => ['integer'],
             ...$this->translationRules(self::TRANSLATABLE, ReportSectionRequest::RICH_MAX),
             'translations.*.title' => ['nullable', 'string', 'max:255'],
             'translations.*.summary' => ['nullable', 'string', 'max:1000'],

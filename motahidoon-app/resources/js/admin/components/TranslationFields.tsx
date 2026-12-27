@@ -9,7 +9,7 @@ import { LOCALE_NAME, LocaleTag, TextArea, TextField } from "./ui";
  */
 export function TranslationFields({ fields, value, onChange, errors = {} }: {
   /** rich: محرّر منسَّق بالاتجاه اللاتيني، كحقله العربي */
-  fields: { key: string; label: string; multiline?: boolean; rich?: boolean }[];
+  fields: { key: string; label: string; multiline?: boolean; rich?: boolean; images?: boolean }[];
   value: Translations;
   onChange: (t: Translations) => void;
   errors?: Record<string, string | undefined>;
@@ -33,7 +33,7 @@ export function TranslationFields({ fields, value, onChange, errors = {} }: {
               error: errors[`translations.${locale}.${f.key}`],
               dir: "ltr" as const,
             };
-            if (f.rich) return <RichEditor key={f.key} {...props} compact lazy />;
+            if (f.rich) return <RichEditor key={f.key} {...props} compact lazy images={f.images ?? true} />;
             return f.multiline ? <TextArea key={f.key} {...props} rows={3} /> : <TextField key={f.key} {...props} />;
           })}
         </div>

@@ -14,6 +14,7 @@ type NewsRow = {
   is_published: boolean;
   pillar: { id: number; short: string } | null;
   cover: MediaBrief;
+  images_count: number;
   locales: { en: boolean; tr: boolean };
 };
 
@@ -101,6 +102,7 @@ export default function Index({ items }: { items: NewsRow[] }) {
 
                 <div className="flex flex-wrap items-center gap-1.5">
                   {n.is_featured && <Badge tone="green">مميز</Badge>}
+                  {n.images_count > 0 && <Badge tone="neutral">{n.images_count} صور</Badge>}
                   {!n.is_published && <Badge tone="red">مخفيّ عن الموقع</Badge>}
                   <Badge tone={n.locales.en ? "olive" : "neutral"}>EN {n.locales.en ? "✓" : "—"}</Badge>
                   <Badge tone={n.locales.tr ? "olive" : "neutral"}>TR {n.locales.tr ? "✓" : "—"}</Badge>
